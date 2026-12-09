@@ -12,6 +12,9 @@ follow it on every change. The short version:
   (`shared/`, `web/src/components/ui/`, `context/`...); do not rewrite them.
 - Never force-push, discard work, weaken a check, or commit the database or secrets.
 - If a product rule is unclear or in the way, ask the person. Do not invent or change a rule.
+- Design and front end are open: anyone may improve the look, layout and components. Change them app-wide
+  through the shared components, update `context/conventions.md`, and never change who may see or do what.
+- Write down every new rule or decision in `context/` in the same change, so the next person's Claude knows it.
 - Explain what you did in plain language, and report the real result of every check.
 
 Non-negotiables (details in `context/`):
@@ -19,9 +22,11 @@ Non-negotiables (details in `context/`):
 - Access decisions go through `can()` in `shared/src/permissions.ts`, enforced on the server, mirrored in the UI.
 - Roster, Seasons and Events are core. Everything else is a module.
 - Students see modules only, and only published content.
-- Every page follows the same shape (title or event switcher, scope buttons, tabs, content). A module opens
-  straight on its content; no page exists only to pick something. See "Page shape" in `context/conventions.md`.
-- UI uses design tokens from `web/src/index.css`, never raw palette classes; both themes must work.
+- Today every page follows the same shape (title or event switcher, scope buttons, tabs, content) and a module
+  opens straight on its content. That is the current design, not a fixed rule: it may be changed, for the
+  whole app at once. See "Page shape" in `context/conventions.md` and "Design is open" in `context/collaboration.md`.
+- UI uses design tokens from `web/src/index.css`, never raw palette classes; both themes must work. (Token
+  values and the components themselves may change.)
 - Domain types and validation live in `shared/`.
 - Scheduling has two views: Plan (build) and Live (run the day). Live never edits the plan.
 - Verify with `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`, and `npm run e2e` for scheduler or shared UI changes.

@@ -9,11 +9,48 @@ tell them in plain words when a rule stops you from doing what they asked.
 ## Who decides what
 
 - **Luis Leyva owns the project.** He reviews and merges every change into `main`.
-- **The rules in `context/` are already decided.** Do not change a rule because a task would be easier
-  without it. If a task seems to need a rule changed, stop and ask Luis first; if he agrees, change the
-  rule and the code in the same pull request.
+- **The rules about how the team works are already decided**: who may see and do what
+  ([permissions.md](permissions.md)), what the data means ([domain.md](domain.md)), how the parts fit
+  together ([architecture.md](architecture.md), [modules.md](modules.md)), and this file. Do not change one
+  because a task would be easier without it. If a task seems to need one changed, stop and ask Luis first;
+  if he agrees, change the rule and the code in the same pull request.
+- **The design and the front end are not fixed.** See "Design is open" below.
+- **Everything we decide gets written down.** A new rule, a new decision made while building something,
+  or a change to an old one goes into `context/` in the same pull request as the code, and into the guide
+  when it changes what people see or may do. If it is not written there, the next person's Claude will
+  not know it and will undo it.
 - **When a product question is not answered in `context/`, ask the person. Do not invent the answer.**
   Examples: who may see something, what happens to old data, what a button should be called.
+
+## Design is open
+
+How the app looks and is laid out is still being worked out, and anyone on the project may improve it:
+the look, the layout of a page, the navigation, the components, the colours, the wording on screen. The
+"UI" part of [conventions.md](conventions.md) (page shape, layout, the schedule sheet) describes the design
+as it is **today**, not a rule that must stay. You do not need to ask before proposing a design change.
+
+What keeps a design change from making a mess:
+
+- **Change it everywhere it applies, not on one page.** If you change how tabs or page titles look, change
+  the shared component so every page gets it. One page that looks different from the rest is a bug.
+- **Change the shared component rather than copying it.** `web/src/components/ui/` and
+  `web/src/index.css` are where the design lives; editing them for a design change is expected. Do not
+  make a private copy of a component inside a module to style it differently.
+- **Update [conventions.md](conventions.md) in the same pull request** so it describes the new design.
+  Update the guide and its screenshots (`npm run guide`) when screens look or work differently.
+- **Keep a design change separate from a feature.** A pull request that restyles the app and also adds a
+  feature is hard to review and collides with everything. Do one, then the other.
+- **Say before starting a big redesign** (navigation, the app shell, the schedule sheet), because it
+  touches files other people are probably working in.
+- **Design changes how things look and are arranged, never who may see or do them.** These stay true
+  whatever the design:
+  - light and dark themes both work, which is why colours come from design tokens (you may change what a
+    token's colour is, or add tokens; do not use raw colour classes in components);
+  - a button or page appears only for people `can()` allows, and the server still enforces it;
+  - students see modules only, and only published content;
+  - Plan and Live stay separate jobs: Live never edits the plan;
+  - the browser test (`npm run e2e`) still passes. When a design change moves or renames what the test
+    clicks, update the test to follow the new design; do not delete what it checks.
 
 ## One change, one branch, one pull request
 
@@ -46,7 +83,8 @@ Most collisions come from touching files the task did not need.
 
   Adding a new type, action, component or route is fine. Changing or removing something that already
   exists there changes it for everyone: say so clearly in the pull request, and ask first if it is more
-  than a small fix.
+  than a small fix. The exception is a design change to the component library, the tokens or the layout,
+  which is expected: follow "Design is open" above.
 - **Do not change someone else's module** to make yours work. Ask, or open a separate pull request for it.
 - **Before starting something big, say what you are about to work on** (to Luis, or in a draft pull
   request), so two people do not build the same thing or edit the same screen.

@@ -12,6 +12,10 @@
 
 ## UI
 
+This part describes the design as it is today. It is **not fixed**: anyone on the project may change the
+look, layout and components, following "Design is open" in [collaboration.md](collaboration.md), and must
+update this part in the same pull request so it stays true.
+
 ### Use our components
 
 Build from `web/src/components/ui` (`Button`, `Field`, `Input`, `Select`, `Checkbox`, `Badge`, `Card`,
