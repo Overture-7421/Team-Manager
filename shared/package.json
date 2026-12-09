@@ -1,0 +1,21 @@
+{
+  "name": "@overture/shared",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx src/clashes.test.ts"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.2",
+    "tsx": "^4.20.6",
+    "@types/node": "^24.19.2"
+  }
+}

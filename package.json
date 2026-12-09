@@ -1,0 +1,26 @@
+{
+  "name": "overture-team-manager",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint -w web",
+    "start": "npm run start -w server",
+    "e2e": "node e2e/scheduler.e2e.mjs",
+    "test": "npm test -w shared",
+    "guide": "node guide/build.mjs",
+    "demo": "node scripts/demo-data.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright-core": "^1.56.0"
+  }
+}

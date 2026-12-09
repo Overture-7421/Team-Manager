@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Overture Team Manager: Guide for mentors and coaches</title>
+<!--
+  Source for the shareable guide. Do not send this file: run `npm run guide`,
+  which takes fresh screenshots and writes Overture-Team-Manager-Guide.html
+  with the images embedded. Keep the wording in line with context/domain.md
+  and context/permissions.md.
+-->
+<style>
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --ink: #111827; --muted: #5b6472; --border: #e5e7eb;
+    --brand: #4338ca; --brand-soft: #eef2ff; --brand-ink: #3730a3;
+    --ok-soft: #dcfce7; --ok-ink: #166534; --warn-soft: #fef3c7; --warn-ink: #92400e;
+    --info-soft: #e0f2fe; --info-ink: #075985; --bad-soft: #fef2f2; --bad-ink: #991b1b;
+    --shadow: 0 1px 2px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --surface: #171a21; --ink: #e6e8ec; --muted: #9aa3b2; --border: #2a2f3a;
+      --brand: #7c80f5; --brand-soft: #1c1f3d; --brand-ink: #c3c8ff;
+      --ok-soft: #12301f; --ok-ink: #86efac; --warn-soft: #3a2a0c; --warn-ink: #fcd34d;
+      --info-soft: #0f2c3f; --info-ink: #7dd3fc; --bad-soft: #3a1618; --bad-ink: #fecaca;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--brand); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero { background: var(--surface); border-bottom: 1px solid var(--border); padding: 44px 0 36px; }
+  .mark { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #4338ca; color: #fff; font-weight: 700; font-size: 20px; }
+  .eyebrow { margin: 18px 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); line-height: 1.15; letter-spacing: -.02em; }
+  .lede { margin: 14px 0 0; max-width: 62ch; font-size: 18px; color: var(--muted); }
+
+  nav.toc { margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.toc a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--ink); background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; }
+  nav.toc a:hover { border-color: var(--brand); color: var(--brand); }
+
+  main { padding: 12px 0 64px; }
+  section { padding-top: 44px; }
+  h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.01em; }
+  h2 .n { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 10px; border-radius: 9px; background: var(--brand-soft); color: var(--brand-ink); font-size: 15px; vertical-align: 3px; }
+  h3 { margin: 28px 0 6px; font-size: 18px; }
+  p { margin: 10px 0; }
+  .sub { color: var(--muted); margin-top: 0; }
+  ul, ol { padding-left: 22px; margin: 10px 0; }
+  li { margin: 6px 0; }
+  strong { font-weight: 650; }
+  kbd, .ui { font: inherit; font-size: .92em; font-weight: 600; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+
+  figure { margin: 20px 0 8px; }
+  figure img { cursor: zoom-in; display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--surface); }
+  .zoom { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: rgba(8,10,14,.86); cursor: zoom-out; }
+  .zoom img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 10px; box-shadow: var(--shadow); }
+  figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .grid { display: grid; gap: 14px; }
+  @media (min-width: 720px) { .grid.three { grid-template-columns: repeat(3, 1fr); } .grid.two { grid-template-columns: repeat(2, 1fr); } }
+  .role h3 { margin: 0 0 4px; }
+  .role p { margin: 0; color: var(--muted); font-size: 15px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 650; border-radius: 6px; padding: 2px 8px; margin-bottom: 8px; }
+  .pill.coach { background: var(--brand-soft); color: var(--brand-ink); }
+  .pill.mentor { background: var(--ok-soft); color: var(--ok-ink); }
+  .pill.student { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--bg); }
+  td.c, th.c { text-align: center; width: 92px; }
+  .yes { color: var(--ok-ink); font-weight: 700; } .no { color: var(--muted); }
+
+  .note { border-radius: 12px; padding: 12px 16px; margin: 16px 0; font-size: 15px; }
+  .note.tip { background: var(--info-soft); color: var(--info-ink); }
+  .note.warn { background: var(--warn-soft); color: var(--warn-ink); }
+  .note.ok { background: var(--ok-soft); color: var(--ok-ink); }
+  .note strong { color: inherit; }
+
+  .legend { display: grid; gap: 8px; margin: 14px 0; padding: 0; list-style: none; }
+  .legend li { display: flex; gap: 12px; align-items: baseline; margin: 0; }
+  .sw { flex: none; width: 92px; text-align: center; font-size: 12px; font-weight: 650; border-radius: 6px; padding: 3px 6px; }
+  .sw.red { background: var(--bad-soft); color: var(--bad-ink); } .sw.green { background: var(--ok-soft); color: var(--ok-ink); }
+  .sw.blue { background: var(--info-soft); color: var(--info-ink); } .sw.amber { background: var(--warn-soft); color: var(--warn-ink); text-decoration: line-through; }
+  .sw.brand { background: var(--brand-soft); color: var(--brand-ink); }
+
+  dl.faq dt { font-weight: 650; margin-top: 18px; }
+  dl.faq dd { margin: 4px 0 0; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--border); padding: 24px 0 48px; color: var(--muted); font-size: 14px; }
+  @media print { nav.toc { display: none; } figure, .card, table { break-inside: avoid; } body { background: #fff; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="mark">O</div>
+    <p class="eyebrow">Overture · FRC 7421 · FTC 23619 · FLL</p>
+    <h1>Team Manager: a guide for mentors and coaches</h1>
+    <p class="lede">One place for our roster, our seasons and events, the schedules that say who is where at a competition, and what everyone needs to know each day. This guide shows what the app does today and how to use it.</p>
+    <nav class="toc" aria-label="Contents">
+      <a href="#roles">Who can do what</a>
+      <a href="#basics">The basics</a>
+      <a href="#plan">Build a schedule</a>
+      <a href="#publish">Publish it</a>
+      <a href="#live">Run the day</a>
+      <a href="#gameday">Game Day</a>
+      <a href="#display">Pit display</a>
+      <a href="#students">What students see</a>
+      <a href="#faq">Quick answers</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="roles">
+  <h2><span class="n">1</span>Who can do what</h2>
+  <p class="sub">The short version: mentors prepare, coaches approve, students follow.</p>
+  <div class="grid three">
+    <div class="card role"><span class="pill coach">Coach</span><h3>Decides and approves</h3><p>Creates seasons and events, manages the roster and roles, and is the only one who can publish a schedule.</p></div>
+    <div class="card role"><span class="pill mentor">Mentor</span><h3>Prepares and runs</h3><p>Adds students, builds and edits schedules, and runs them on the day. Cannot publish.</p></div>
+    <div class="card role"><span class="pill student">Student</span><h3>Follows</h3><p>Sees published schedules only, read-only, with their own shifts highlighted.</p></div>
+  </div>
+  <table>
+    <thead><tr><th>What</th><th class="c">Coach</th><th class="c">Mentor</th><th class="c">Student</th></tr></thead>
+    <tbody>
+      <tr><td>See the roster and the events list</td><td class="c yes">Yes</td><td class="c yes">Yes</td><td class="c no">No</td></tr>
+      <tr><td>Add and edit students</td><td class="c yes">Yes</td><td class="c yes">Own programs</td><td class="c no">No</td></tr>
+      <tr><td>Change roles, remove people</td><td class="c yes">Yes</td><td class="c no">No</td><td class="c no">No</td></tr>
+      <tr><td>Create seasons and events</td><td class="c yes">Yes</td><td class="c no">No</td><td class="c no">No</td></tr>
+      <tr><td>Build and edit schedules</td><td class="c yes">Yes</td><td class="c yes">Yes</td><td class="c no">No</td></tr>
+      <tr><td>Publish or unpublish a schedule</td><td class="c yes">Yes</td><td class="c no">No</td><td class="c no">No</td></tr>
+      <tr><td>Run the day: on now, next, no-shows</td><td class="c yes">Yes</td><td class="c yes">Yes</td><td class="c no">No</td></tr>
+      <tr><td>See the no-show history</td><td class="c yes">Yes</td><td class="c yes">Yes</td><td class="c no">No</td></tr>
+      <tr><td>Change a schedule after its day is over</td><td class="c yes">Yes</td><td class="c no">No</td><td class="c no">No</td></tr>
+      <tr><td>Choose who is going to an event</td><td class="c yes">Yes</td><td class="c yes">Yes</td><td class="c no">No</td></tr>
+      <tr><td>Fill in the day info on Game Day (shirt, meeting time…)</td><td class="c yes">Yes</td><td class="c yes">Yes</td><td class="c no">No</td></tr>
+      <tr><td>See Game Day</td><td class="c yes">Yes</td><td class="c yes">Yes</td><td class="c yes">Yes</td></tr>
+      <tr><td>See published schedules</td><td class="c yes">Yes</td><td class="c yes">Yes</td><td class="c yes">Yes</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="basics">
+  <h2><span class="n">2</span>The basics: roster, seasons, events</h2>
+  <p class="sub">These three are the foundation. Everything else in the app is filed under them.</p>
+
+  <h3>Roster</h3>
+  <p>Everyone on the team, with their role, the programs they belong to (FRC, FTC, FLL, or several) and their <strong>area</strong>: Software, Mechanical, Marketing or Business. Students also have an <strong>experience level</strong> from 1 (new to the team) to 3 (the most experienced); set it when you add or edit a student. You can search and filter by any of these. People who leave are marked <strong>inactive</strong> rather than deleted, so past schedules still make sense. Someone who appears on any schedule cannot be deleted at all. Inactive people keep the shifts they already had (the schedule flags them) but cannot be given new ones.</p>
+  <figure><img src="{{img:roster}}" alt="The roster page listing coaches, mentors and students with their programs and areas" /><figcaption>The roster. Program is a category, not a wall: an FTC student can be scheduled at an FRC event.</figcaption></figure>
+
+  <h3>Seasons</h3>
+  <p>A season is the folder everything belongs to. <strong>One season covers all three programs</strong>, and each program has its own start and end dates inside it, because FRC, FTC and FLL run on different calendars. Coaches create seasons. The season you are working in is chosen at the top of the sidebar. When a season is finished, a coach can mark it <strong>archived</strong>: its events and schedules become read-only for everyone until it is un-archived.</p>
+  <figure><img src="{{img:seasons}}" alt="The seasons page showing one season with separate date ranges for FRC, FTC and FLL" /><figcaption>One season, three calendars.</figcaption></figure>
+
+  <h3>Events</h3>
+  <p>Competitions, league meets, outreach days. Coaches create them. Each event is tagged with one program, which is only for keeping things organised. Upcoming and past events are on separate tabs. Schedules are attached to events.</p>
+  <figure><img src="{{img:events}}" alt="The events page listing upcoming events, each tagged with its program" /><figcaption>The season's events, with upcoming and past ones on separate tabs.</figcaption></figure>
+</section>
+
+<section id="plan">
+  <h2><span class="n">3</span>Build a schedule (Plan)</h2>
+  <p class="sub">Mentors and coaches. This is where you decide who goes where.</p>
+
+  <p>Open <span class="ui">Schedule</span> in the sidebar. It opens straight on a sheet: the event happening today, or the next one coming up. There is nothing to click through first.</p>
+  <figure><img src="{{img:schedule-page}}" alt="The Schedule page: the event name at the top, its days as buttons, the day's schedules as tabs, and the first sheet already open" /><figcaption>The Schedule page. Everything about an event is on this one page.</figcaption></figure>
+  <ul>
+    <li><strong>The title is the event.</strong> Click it to switch to another event: today's first, then what is coming up, then earlier ones.</li>
+    <li><strong>The buttons beside it are the days</strong> of the event.</li>
+    <li><strong>The tabs are that day's schedules.</strong> Going from pit to scouting is one click. <span class="ui">New schedule</span> is at the end of the same row.</li>
+    <li><strong>Plan | Live</strong>, top right, switches between building the schedules and running them on the day (section 5). On a day the event is happening it opens in Live by itself.</li>
+  </ul>
+  <figure><img src="{{img:switcher}}" alt="The event switcher opened from the page title, listing today's events, upcoming events and earlier ones" /><figcaption>Click the event's name to switch events.</figcaption></figure>
+
+  <h3>Create it</h3>
+  <ol>
+    <li>Click <span class="ui">New schedule</span> at the end of the tabs.</li>
+    <li>Choose the <strong>day</strong>. Every schedule belongs to one day of the event. <strong>A day can have one pit schedule and one scouting schedule</strong>, so there is never a doubt about which one is running; if the day already has one, that kind is greyed out. General schedules are unlimited.</li>
+    <li>Choose the <strong>kind</strong>: Pit, Scouting, or General. Use General for anything that is not a competition, such as an outreach booth. The kind only sets the starting positions; you can rename them.</li>
+    <li>Choose how rows work: <strong>by match</strong> (Q1, Q2…) or <strong>by time</strong> (9:00 to 10:30…).</li>
+  </ol>
+
+  <h3>Say who is going</h3>
+  <p>Not everyone travels to an away event, and not everyone is free for a local one. Press <span class="ui">Choose who is going</span> at the top of the student list (or <span class="ui">Who is going?</span> on the Events page) and tick the people who are. From then on, this event's schedules only offer those people, in the list and when you click a cell.</p>
+  <ul>
+    <li>The dialog starts from FRC and FTC together, or FLL for an FLL event, and you can switch programs on and off.</li>
+    <li>Leave everyone unticked and the whole roster is offered, as before.</li>
+    <li>It is a filter, not a lock. Nobody is taken off a schedule because of it; if someone on a schedule is not on the list, the Checks tab tells you. <span class="ui">Include people who are not going</span> brings the others back into the list.</li>
+  </ul>
+
+  <h3>Fill it in</h3>
+  <p>A schedule is a sheet. <strong>Rows are shifts, columns are positions, and each cell holds one person.</strong></p>
+  <figure><img src="{{img:plan-building}}" alt="A scouting schedule being built, with a grid of matches and positions and a list of students on the right" /><figcaption>A scouting schedule in progress. Students on the right, the sheet on the left. Click any picture in this guide to enlarge it.</figcaption></figure>
+  <ul>
+    <li><strong>Drag a name</strong> from the list on the right into a cell. Drag between cells to move someone, or onto a filled cell to swap the two.</li>
+    <li><strong>Or click instead of dragging.</strong> Click a cell, then click a name in the list: it goes into that cell, and the next empty cell is selected for you, so you can fill a whole sheet by clicking names one after another. Clicking a cell also opens a small list to pick from.</li>
+    <li><strong>A shift can cover a range of matches.</strong> Fill both boxes in the first column, for example Q5 and Q8, and that one row covers Q5 through Q8. Leave the second box empty for a single match. You can type just the number: <strong>14 and Q14 are the same match</strong>, and the app writes it as Q14.</li>
+    <li><strong>Positions are yours to change.</strong> Click a column title to rename it, use the bin to remove it, or the <span class="ui">+</span> at the end of the header row to add one.</li>
+    <li><strong>A position can say who it is for.</strong> Under each column title is a small line that reads <span class="ui">Anyone</span>. Click it and switch on the <strong>areas</strong> and the <strong>experience levels</strong> the position is for. You can switch on several of each, for example Software and Mechanical, Level 2 and Level 3; the line then reads "Software, Mechanical · Level 2+". Leave a row with nothing switched on if it does not matter. See "When someone does not fit a position" below.</li>
+    <li><strong>The list puts people who are not on the schedule yet at the top</strong>, so nobody is left out, then the ones already on it with the fewest shifts first. The small number next to each name is how many shifts they have.</li>
+    <li><strong>Who is in the list.</strong> It shows FRC and FTC students together (FLL only, for an FLL event); the line that starts with <span class="ui">Showing</span> opens the filters, where the <span class="ui">FRC</span> <span class="ui">FTC</span> <span class="ui">FLL</span> buttons switch any of them on or off. It shows students only; tick <span class="ui">Show mentors &amp; coaches</span>, in the same filters, for the rare case you need to schedule an adult.</li>
+    <li><strong>It saves by itself</strong> about half a second after each change. The top right says <span class="ui">Saved</span> when it is done.</li>
+  </ul>
+
+  <h3>What the colours mean</h3>
+  <ul class="legend">
+    <li><span class="sw red">Red cell</span><span>That person is double-booked: twice in the same row, or in another schedule of the same event at the same time. Hover the name to see where.</span></li>
+    <li><span class="sw green">On now</span><span>The shift that is running right now (see section 5).</span></li>
+    <li><span class="sw blue">Up next</span><span>The shift after it.</span></li>
+    <li><span class="sw amber">Name</span><span>While you build: that student was placed before the position asked for something they do not have. Hover the name to see why. Replace them before publishing.</span></li>
+    <li><span class="sw amber">Name</span><span>Crossed out: that person did not show up. Whoever covered appears under the name.</span></li>
+    <li><span class="sw brand">Name</span><span>You. Your own shifts are highlighted.</span></li>
+  </ul>
+  <div class="note tip"><strong>Pit and scouting are checked against each other.</strong> If Ana is in the pit for Q9 to Q12 and also scouting Q9 to Q12, the <span class="ui">Checks</span> tab beside each sheet names her and both shifts, with a link to the other schedule. It is a warning, not a block: you decide. One limit: a schedule by match cannot be compared with a schedule by time, and the page tells you when that is the case.</div>
+
+  <div class="note warn"><strong>A student who does not fit cannot be put in the position.</strong> If Pit 1 asks for Mechanical, Level 2 or 3, the app refuses a Software student or a Level 1 student there and tells you why. When you click a cell of that position, the student list shows the people who fit first and fades the others, and the pick-list greys them out.
+    <ul>
+      <li><strong>The one exception is a replacement.</strong> On the day, whoever covers for a no-show on the Live board can be anyone.</li>
+      <li><strong>If you change what a position asks for after filling it</strong>, the people already there stay, turn amber and are listed in the <span class="ui">Checks</span> tab. The schedule cannot be published until they are replaced or the requirement is changed back.</li>
+      <li>Mentors and coaches always fit. A student whose level was never set does not meet a level requirement, so set levels in the Roster first.</li>
+    </ul>
+  </div>
+
+  <div class="note tip"><strong>The app also watches the workload.</strong> If someone has more than 2 shifts in a row without a break, counting pit and scouting together on that day, the Checks tab names them and the shifts. Like a clash, it is a warning, not a block.</div>
+
+  <div class="note tip"><strong>The panel on the right has two tabs.</strong> <span class="ui">Students</span> is the list you drag from. <span class="ui">Checks</span> holds everything to look at before publishing (empty cells, clashes, people who no longer fit their position, workload, inactive people); the number on the tab says how many there are, and it turns red when someone is double-booked.</div>
+
+  <h3>Not a competition? Use a General schedule</h3>
+  <figure><img src="{{img:general}}" alt="A general schedule for an outreach booth, organised by time blocks" /><figcaption>An outreach booth, organised by time instead of by match.</figcaption></figure>
+</section>
+
+<section id="publish">
+  <h2><span class="n">4</span>Publish it</h2>
+  <p class="sub">Students see nothing until a coach publishes.</p>
+  <ul>
+    <li>Every schedule starts as a <strong>Draft</strong>. Mentors and coaches can see drafts. Students cannot.</li>
+    <li>Only a <strong>coach</strong> can publish. Mentors: when it is ready, ask a coach.</li>
+    <li>A schedule can only be published when it is <strong>complete</strong>: every cell has a name. If a position is not needed, remove that column instead of leaving it empty. The Checks tab tells you how many cells are still empty.</li>
+  </ul>
+  <figure><img src="{{img:plan-published}}" alt="A published pit schedule with every cell filled" /><figcaption>A published pit schedule. Every cell is filled, so students can rely on it.</figcaption></figure>
+  <div class="note ok"><strong>Editing a published schedule never takes it away from students.</strong> If a mentor changes it, or anyone leaves a cell empty, the edit is saved as <strong>changes pending</strong>. Students keep seeing the last published version until a coach presses <span class="ui">Publish changes</span>. <span class="ui">Discard changes</span> goes back to the published version instead. A coach's own edits go out straight away, as long as the schedule stays complete.</div>
+  <ul>
+    <li><strong>Unpublish</strong> is the only thing that hides a schedule from students. Only a coach can do it, from the sheet's <span class="ui">More</span> menu. <span class="ui">Delete</span> and <span class="ui">Full screen</span> are in that menu too, so the only button on the sheet is the one you usually want: <span class="ui">Publish</span>.</li>
+  </ul>
+  <div class="note tip"><strong>Once a day is over, its schedules are a record.</strong> From the next day on, only a coach can change them. A coach corrects a no-show from the schedule itself, under <span class="ui">Attendance for this day</span>. Mentors can still read everything.</div>
+</section>
+
+<section id="live">
+  <h2><span class="n">5</span>Run the day (Live)</h2>
+  <p class="sub">Mentors and coaches. The plan is set; this is where you record what actually happens.</p>
+  <p>Live is <strong>one board for the whole event</strong>. Every schedule of the event sits side by side, each showing who is <strong>on now</strong> and who is <strong>up next</strong>. It shows <strong>today's schedules only</strong>, so a two-day event never mixes Friday with Saturday. On a day of the event, Schedule opens on it by itself; at any time that day you can press <span class="ui">Live</span> at the top right. <strong>Live cannot be opened on any other day</strong>: you cannot run a day before it comes or after it is over.</p>
+  <figure><img src="{{img:live}}" alt="The Live board of an event: the current match at the top, and the pit and scouting schedules side by side with their current and next shifts" /><figcaption>The Live board for today. The event is at Q6, so the pit and scouting schedules both show their Q5 to Q8 shift as on now, and the general schedule follows the clock. One student was marked as a no-show with a replacement.</figcaption></figure>
+
+  <h3>On now and up next: you set one thing</h3>
+  <ul>
+    <li><strong>Schedules by match follow the current match.</strong> Press <span class="ui">Start at Q1</span> when the day begins, then <span class="ui">Next match</span> as matches are played. Pit, scouting and any other schedule by match all move together. To jump, type a match (for example Q14) and press <span class="ui">Set</span>.</li>
+    <li><strong>Schedules by time follow the clock.</strong> There is nothing to press.</li>
+    <li><strong>Need an exception on one schedule?</strong> Open <span class="ui">Other shifts</span> and press <span class="ui">Mark on now</span> on the shift you want. That schedule says "Picked by hand" until the current match changes (or, for a schedule by time, until the next shift is due to start). <span class="ui">Back to automatic</span> undoes it straight away.</li>
+  </ul>
+
+  <h3>No-shows and replacements</h3>
+  <ul>
+    <li>If someone does not turn up, press <span class="ui">No-show</span> next to their name.</li>
+    <li>If somebody covers for them, pick the replacement from the list that appears. Leaving it at "No replacement" is fine too.</li>
+    <li>Pressed it by mistake? <span class="ui">Undo</span>.</li>
+    <li>The shift that is <strong>on now</strong> shows every position with its No-show button. <strong>Up next</strong> is one line of names; click it to open it.</li>
+  </ul>
+  <div class="note ok"><strong>Nothing you do in Live changes the plan or unpublishes anything.</strong> It is a record of the day. Students and the pit display pick up changes within about 20 seconds, with no need to reload.</div>
+  <div class="note warn"><strong>Drafts are on the board too.</strong> A schedule marked Draft can be run, but students cannot see it or anything marked on it until a coach publishes it. One marked Changes pending shows you the edited version, while students still see the published one; no-shows reach them either way.</div>
+
+  <h3>No-show history</h3>
+  <p><span class="ui">No-show history</span>, in a sheet's <span class="ui">More</span> menu, lists everyone who missed a shift this season, how many times, where, and who covered. Only mentors and coaches can open it.</p>
+  <figure><img src="{{img:history}}" alt="The no-show history page listing people with their number of no-shows and the shifts they covered" /><figcaption>The season's no-shows, per person, with who covered.</figcaption></figure>
+</section>
+
+<section id="gameday">
+  <h2><span class="n">6</span>Game Day</h2>
+  <p class="sub">Everyone, students included. One page that answers "what do I need to know today?"</p>
+  <p>Open <span class="ui">Game Day</span> in the sidebar. It opens on the event happening today, or the next one. The event's name at the top switches to any other event. The page is one column, most urgent first, and shows one day at a time:</p>
+  <ul>
+    <li><strong>Right now:</strong> whether you are on, and when your next shift is, in large type at the top.</li>
+    <li><strong>The day's info:</strong> which shirt to wear, when to be there, where to meet and what to bring, as a row of tiles, plus any notes.</li>
+    <li><strong>My day:</strong> all your shifts for the day.</li>
+    <li><strong>Who is on</strong> (mentors and coaches only): who is on now and who is up next in each of the day's schedules, with a button to open the full sheet. Students get a link to the full schedules instead.</li>
+  </ul>
+  <figure><img src="{{img:gameday}}" alt="The Game Day page of an event, showing the day's shirt, meeting time and place, what to bring, and the day's schedules" /><figcaption>Game Day for today. The buttons at the top switch between the days of the event.</figcaption></figure>
+
+  <h3>Filling in the day info</h3>
+  <ul>
+    <li><strong>Mentors and coaches</strong> press <span class="ui">Add day info</span> (or <span class="ui">Edit day info</span>) on the day's card.</li>
+    <li>There are five fields: <strong>Shirt</strong>, <strong>Be there by</strong>, <strong>Meet at</strong>, <strong>Bring</strong> and <strong>Notes</strong>. Leave one empty and it is simply not shown.</li>
+    <li><strong>Shirt</strong> suggests the shirts you have named before as you type, so the same shirt is always spelled the same way.</li>
+    <li>Tick <span class="ui">Copy this to the other days too</span> to fill the whole event at once, then change only what differs on each day.</li>
+  </ul>
+  <div class="note ok"><strong>Everyone sees day info as soon as you save.</strong> There is no draft and no approval for it. As with schedules, once a day is over only a coach can change its info.</div>
+</section>
+
+<section id="display">
+  <h2><span class="n">7</span>Printing, full screen and the pit display</h2>
+  <p><strong>To hand out or share a schedule</strong>, open <span class="ui">More</span> and choose <span class="ui">Print or save as PDF</span>. You get a clean page with the event, the day and a plain table of full names, with none of the app around it. Students can do this too, for published schedules.</p>
+  <p>Every sheet also has <span class="ui">Full screen</span> in its <span class="ui">More</span> menu. For mentors and coaches it is the same editor with more room. Press <span class="ui">Display view</span> there for a large, clean, read-only version made for a screen in the pit or a phone in the stands. It shows what is on now, what is next, and any no-shows.</p>
+  <figure><img src="{{img:display}}" alt="The large read-only display view of a schedule with the current shift highlighted in green" /><figcaption>Display view. Press Esc or the X to leave.</figcaption></figure>
+  <p>The app also has a dark theme. The small button at the bottom of the sidebar switches between light, dark, and following your device.</p>
+  <figure><img src="{{img:dark}}" alt="The Live board in the dark theme" /><figcaption>The same Live board in dark mode.</figcaption></figure>
+</section>
+
+<section id="students">
+  <h2><span class="n">8</span>What students see</h2>
+  <ul>
+    <li>Only <strong>Game Day</strong> and <strong>Schedule</strong>. No roster, no events list, no seasons. Like everyone, they land on Game Day when they open the app.</li>
+    <li>On Game Day: whether they are on now and when they are next, the day's shirt and meeting details, and <strong>their own shifts</strong>.</li>
+    <li>Only <strong>published</strong> schedules. Drafts do not exist for them.</li>
+    <li>A read-only sheet with <strong>their own shifts highlighted</strong>, what is on now and next, and who covered for a no-show.</li>
+    <li>Names and teams only. They never receive other people's email addresses or experience levels.</li>
+  </ul>
+  <figure><img src="{{img:student}}" alt="A student's read-only view of a published pit schedule with their own shifts highlighted" /><figcaption>The same pit schedule as a student sees it: no buttons, their own cells highlighted.</figcaption></figure>
+  <figure><img src="{{img:student-gameday}}" alt="Game Day as a student sees it, with the day's info and a My day card listing their own shifts" /><figcaption>Game Day as a student sees it: the day's info and their own shifts.</figcaption></figure>
+</section>
+
+<section id="faq">
+  <h2><span class="n">9</span>Quick answers</h2>
+  <dl class="faq">
+    <dt>The Publish button is grey. Why?</dt>
+    <dd>The schedule is not complete. Hover the button or look at the Checks tab: it says how many cells are empty. Fill them, or remove positions you do not need. It also stays grey for a moment while a change is still saving.</dd>
+    <dt>I am a mentor and I do not see Publish at all.</dt>
+    <dd>That is intended. Only coaches publish. Tell a coach it is ready.</dd>
+    <dt>It was published and now it says Changes pending.</dt>
+    <dd>Either a mentor edited it, or an edit left an empty cell. Students still see the last published version. A coach publishes the changes, or anyone who can edit discards them.</dd>
+    <dt>The app will not let me put a student in a position.</dt>
+    <dd>The position asks for an area or an experience level the student does not have; the message says which. Pick someone who fits, or click the line under the position name and change what it asks for. Check the student's level in the Roster too: a student with no level set does not meet any level requirement.</dd>
+    <dt>I cannot delete someone from the roster.</dt>
+    <dd>They are on a schedule. Mark them inactive instead; their past shifts stay on record.</dd>
+    <dt>Nothing in this season can be edited.</dt>
+    <dd>The season is archived. A coach can un-archive it on the Seasons page.</dd>
+    <dt>A name is red.</dt>
+    <dd>That person is in two places at once. Hover the name to see where, or look at the Checks tab. You can leave it if it is deliberate.</dd>
+    <dt>It says two schedules were "not cross-checked".</dt>
+    <dd>One is organised by match and the other by time, so the app cannot tell whether they overlap. Check those by eye, or build both the same way.</dd>
+    <dt>Where do I tell students which shirt to wear?</dt>
+    <dd>On Game Day: pick the day and press Add day info.</dd>
+    <dt>Where do I mark that someone did not show up?</dt>
+    <dd>On the event's Live board, not in Plan. Plan only shows it afterwards.</dd>
+    <dt>Do I have to press "next" on every schedule?</dt>
+    <dd>No. Set the current match once on the Live board and every schedule by match follows it. Schedules by time follow the clock.</dd>
+    <dt>The Live button is grey.</dt>
+    <dd>Today is not one of the event's days. Live only runs on the day itself.</dd>
+    <dt>I am a mentor and yesterday's schedule will not let me edit it.</dt>
+    <dd>A finished day is a record. Ask a coach to make the correction.</dd>
+    <dt>I cannot add a second pit schedule.</dt>
+    <dd>Each day has one pit schedule and one scouting schedule. Put the other one on another day, or use a General schedule.</dd>
+    <dt>Should I write 14 or Q14?</dt>
+    <dd>Either. They are the same match, and the app shows it as Q14.</dd>
+    <dt>A student is missing from the list on the right.</dt>
+    <dd>Three things narrow that list: who is going to the event, which programs are switched on, and whether mentors and coaches are shown. Check those, in that order.</dd>
+    <dt>How do I send someone the schedule?</dt>
+    <dd>Open More on the sheet, choose Print or save as PDF, and pick "Save as PDF" in the print dialog. Send that file.</dd>
+    <dt>How do I get to another event?</dt>
+    <dd>Click the event's name at the top of the page. It is a list of every event in the season.</dd>
+    <dt>Schedule went straight to Live.</dt>
+    <dd>The event is happening today and has a schedule published for today, so the app assumes you are running it. Press <span class="ui">Plan</span> at the top to edit instead.</dd>
+    <dt>I changed the person in a cell and the no-show mark vanished.</dt>
+    <dd>That is correct: the mark was about the person who was there before.</dd>
+    <dt>Can a student from another program be scheduled?</dt>
+    <dd>Yes. Programs are only a way to organise people and events.</dd>
+    <dt>How do people sign in?</dt>
+    <dd>For now you pick your name from a list. Real sign-in with passwords is not built yet, so the app is not on the public internet.</dd>
+  </dl>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Overture Team Manager · Guide generated {{generated}} from the running app, with demo data. Names in the screenshots are fictional.</div>
+</footer>
+
+<script>
+  // Click a screenshot to view it full size; click again or press Esc to close.
+  document.addEventListener("click", function (e) {
+    var open = document.querySelector(".zoom");
+    if (open) { open.remove(); return; }
+    var img = e.target.closest && e.target.closest("figure img");
+    if (!img) return;
+    var box = document.createElement("div");
+    box.className = "zoom";
+    var big = document.createElement("img");
+    big.src = img.src; big.alt = img.alt;
+    box.appendChild(big);
+    document.body.appendChild(box);
+  });
+  document.addEventListener("keydown", function (e) {
+    var open = document.querySelector(".zoom");
+    if (e.key === "Escape" && open) open.remove();
+  });
+</script>
+
+</body>
+</html>
