@@ -3,6 +3,17 @@
 Before changing anything, read `context/README.md` and the files it points to. They hold the project's
 rules: domain, permissions, architecture, conventions, and how to add a module.
 
+Several people work on this project, each with their own Claude. Read `context/collaboration.md` first and
+follow it on every change. The short version:
+
+- Never commit or push to `main`. One small change per branch (`yourname/what-it-is`), then a pull request;
+  Luis reviews and merges.
+- Change only what the task needs. New features go in their own module folder. Add to shared files
+  (`shared/`, `web/src/components/ui/`, `context/`...); do not rewrite them.
+- Never force-push, discard work, weaken a check, or commit the database or secrets.
+- If a product rule is unclear or in the way, ask the person. Do not invent or change a rule.
+- Explain what you did in plain language, and report the real result of every check.
+
 Non-negotiables (details in `context/`):
 
 - Access decisions go through `can()` in `shared/src/permissions.ts`, enforced on the server, mirrored in the UI.

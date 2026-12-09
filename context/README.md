@@ -10,6 +10,7 @@ what the team asked for, why things are shaped the way they are, and what must s
 | [architecture.md](architecture.md) | adding data, endpoints or stores; changing how web and server talk |
 | [conventions.md](conventions.md) | writing any code or UI |
 | [modules.md](modules.md) | adding a new module |
+| [collaboration.md](collaboration.md) | doing anything at all: branches, pull requests, shared files, what never to do |
 
 ## The rules that matter most
 
