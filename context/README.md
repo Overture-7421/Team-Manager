@@ -11,6 +11,7 @@ what the team asked for, why things are shaped the way they are, and what must s
 | [conventions.md](conventions.md) | writing any code or UI |
 | [modules.md](modules.md) | adding a new module |
 | [collaboration.md](collaboration.md) | doing anything at all: branches, pull requests, shared files, what never to do |
+| [redesign.md](redesign.md) | planning a new screen, a new module or a design change: what the app is going to become |
 
 ## The rules that matter most
 
@@ -42,6 +43,9 @@ that is a bug in one of them: find out which and fix it, do not leave both.
 
 ## Not built yet (decisions already made)
 
+- **The redesign.** New navigation, a Home for everyone, Tasks, Announcements and one UI standard. First
+  approval given, may still change, not started: see [redesign.md](redesign.md). Until a screen is rebuilt, the
+  other files here are the rules.
 - **Authentication.** Deliberately postponed. See "Identity" in [architecture.md](architecture.md) for the
   placeholder and the one place to replace.
 - **More modules.** Only Scheduling exists. The module contract in [modules.md](modules.md) is how the next

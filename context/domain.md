@@ -281,4 +281,5 @@ Students never lose a published schedule because someone edited it.
   connection returns. Today "offline" means only that the app needs nothing but its own server. Do not add
   features that need the internet to work.
 - **More on Game Day**: it is meant to grow into the place for everything a student needs about an event.
-  Add to it rather than creating a separate student page.
+  Add to it rather than creating a separate student page. (In the redesign, Home and the event's Overview
+  replace Game Day: see [redesign.md](redesign.md). Until then this stands.)

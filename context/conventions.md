@@ -16,6 +16,9 @@ This part describes the design as it is today. It is **not fixed**: anyone on th
 look, layout and components, following "Design is open" in [collaboration.md](collaboration.md), and must
 update this part in the same pull request so it stays true.
 
+A redesign of the whole app has a first approval but is not started. Read [redesign.md](redesign.md) before a
+big design change, so the work goes in the same direction.
+
 ### Use our components
 
 Build from `web/src/components/ui` (`Button`, `Field`, `Input`, `Select`, `Checkbox`, `Badge`, `Card`,

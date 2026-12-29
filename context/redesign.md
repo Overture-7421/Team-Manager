@@ -1,0 +1,214 @@
+# Redesign: decided, not built yet
+
+**Status: first approval, 29 December 2026.** Luis approved a clickable mockup of the whole app as a first
+version and is still checking parts of it. Anything here can change, and none of it is built.
+
+How to use this file:
+
+- **Working on the app today?** Follow the other files. They describe the app as it is now, and they win
+  until a screen is rebuilt.
+- **Do not start rebuilding screens from this file.** Luis says when that starts.
+- **When a screen is rebuilt**, move its rules from here into [domain.md](domain.md),
+  [permissions.md](permissions.md) and [conventions.md](conventions.md) in the same pull request, and delete
+  them here. When nothing is left, delete this file.
+- **Confirmed** means Luis said it directly. Everything else is how the mockup draws it: approved along with
+  the mockup, but not discussed one by one. If one of those gets in the way or seems wrong, ask Luis.
+- The mockup is a private design canvas. Ask Luis to see it.
+
+## Why
+
+One event is split over three menu items today (Events, Game Day, Schedule), each with its own event picker.
+The rules and the server are fine. How things are shown and used is what changes. Popular apps are studied for
+ideas, but the app keeps **one UI standard of its own** (confirmed), so no part looks like a different app.
+
+## What stays the same
+
+- Every rule in [domain.md](domain.md) and [permissions.md](permissions.md) that is not listed below: seasons,
+  events, day info, who is going, what a position asks for, clashes, workload, no-shows, draft and published.
+- Coaches publish, mentors prepare. Students only ever receive what is published.
+- Plan and Live stay separate jobs, and Live never edits the plan.
+- The app must work with no internet. Real sign-in, offline mode and live match feeds are still postponed.
+- Light and dark themes both work, and everything works on a computer and on a phone.
+
+If the mockup and `domain.md` disagree about a rule not listed below, `domain.md` is right. Tell Luis.
+
+## What changes from today
+
+| Today | Redesign |
+| --- | --- |
+| Events, Game Day and Schedule are three menu items | You open an event and it has three tabs: **Overview**, **Schedule**, **Live** |
+| Everyone lands on Game Day | Everyone lands on **Home**. Game Day goes away: day info moves to the event's Overview, a person's own shifts to their Home |
+| Students see modules only | Students also see the Events list and an event's Overview (day info and notes, not who is going), read-only. No People page, no Live |
+| One tab per schedule, positions across the top | **The whole day on one board**: every schedule of the day together, positions down the side, shifts across the top. It can be flipped to one row per person |
+| Checks tab with a count | **"To look at"**: each problem as a short sentence above the board. Clicking it goes to the spot |
+| Publish one schedule at a time | One button publishes every schedule of the day that is ready, and says which ones |
+| No student profile | Students have **Me**: their shifts, the events they are going to, their own missed shifts |
+| Nothing | **Tasks** and **Announcements** (below) |
+| Dialogs of several kinds | One form panel that slides in from the right |
+
+Also new: "Fill the empty spots", which puts in students who are going, fit the position and are free then,
+fewest shifts first and avoiding more than two in a row; a big view of Live for a TV in the pit; and copying
+positions from an earlier schedule, or day info from another day.
+
+The board is only a new way to show the data. In the saved schedule, columns are still positions and rows
+are still shifts.
+
+## Home
+
+- **Coaches and mentors**: today's event with the match on now, "Needs you" (empty spots, who is going not
+  chosen yet, an announcement to approve), the Tasks box, announcements, what is coming up.
+- **Students**: their next shift first, then today's day info, their shifts today, the Tasks box,
+  announcements, what is coming up.
+- **Tasks are always in a box of their own**, easy to see and clearly separate from schedule things
+  (confirmed). Any later module with something to do gets its own box the same way.
+- The menu shows how many tasks need you.
+
+## Students
+
+- They see everyone's shifts on published schedules, but only their **own** missed shifts (confirmed). See
+  "To settle" for what the board shows when someone is covered.
+- They can change **only their password**, not their name or email (confirmed). Mentors and coaches also only
+  change their password from their own menu; names and emails are changed in People.
+- They cannot create tasks **for now** (confirmed).
+
+The password needs real sign-in, which is still postponed. The mockup shows email and password, plus a
+one-time code from a coach the first time. That is a drawing, not a design for authentication.
+
+## Tasks (new module)
+
+Works like Monday.com or ClickUp, but around projects.
+
+**Projects**
+
+- A task belongs to a **project** ("FRC robot", "Outreach"). A project belongs to a **season**, not to an
+  event, and mixes areas (confirmed).
+- Mentors and coaches create projects and tasks. In an archived season both are read-only.
+
+**A task**
+
+- Four states: **To do, Doing, In review, Done**. The board has one column for each, and there is a view by
+  person.
+- It has a title, a project, areas, a due date, the people doing it, what it needs, and (confirmed) a
+  **checklist, photos or files, comments, a priority** and **other tasks it waits for**.
+- Priorities are Urgent, Normal and Low.
+- A task that waits for another **cannot start** until that one is done. Two tasks can never wait for each
+  other.
+- Everyone sees every task and can comment. The people doing it, mentors and coaches tick and add checklist
+  steps.
+- A student can take a task that nobody has, but not one that belongs to someone else.
+- Everything that happens to a task is kept in order, with who and when, under "What happened".
+
+**Review**
+
+- **A student never marks a task as done.** They send it for review, and a mentor or coach approves it
+  (confirmed).
+- **Any mentor or coach can review**, unless one person was asked (confirmed). Then it appears only on that
+  person's Home, and other mentors cannot approve it. **A coach can always approve it** (confirmed).
+- **A student can ask for a specific reviewer** when sending it, so the same people are not swamped
+  (confirmed). Each name shows how many reviews it already has waiting. If a mentor or coach chose the
+  reviewer on the task, the student cannot change it.
+- **Sending it back needs a note**, and the task returns to Doing, marked "Sent back".
+- It can be sent with checklist steps not ticked. The reviewer is told how many.
+- If the person asked leaves the team, any mentor or coach can review it.
+- A student can take a task back while it waits for review. A mentor or coach can open a done task again.
+- Closing the panel never approves or sends anything. It only offers to keep what was typed.
+
+**Deleting.** Deleting a task removes its checklist, comments and files, and frees the tasks that waited for
+it. Deleting a project deletes its tasks. Deleting a person takes them off their open tasks. Deleting a season
+deletes its projects and tasks.
+
+## Announcements (new)
+
+- Coaches and mentors write them. **A mentor's announcement needs a coach's approval** (confirmed). A coach's
+  goes out at once.
+- They go to everyone, one program, or the people going to an event.
+- A coach can fix the text before posting it. If the coach says no, it stays on the mentor's Home as "Not
+  posted", so it does not just disappear.
+- Students see only what is posted.
+- People remove their own. A coach can remove any.
+
+## Who can do what (new actions)
+
+To add to `can()` and to the matrix when they are built. The server enforces all of it, as always.
+
+| | Coach | Mentor | Student |
+| --- | :-: | :-: | :-: |
+| See projects and tasks, comment | yes | yes | yes |
+| Create, edit and delete projects and tasks | yes | yes | no |
+| Take a task nobody has, work on their own, send it for review | yes | yes | yes |
+| Approve a task or send it back | yes, any | yes, unless someone else was asked | no |
+| Write an announcement | yes | yes, waits for a coach | no |
+| Approve an announcement | yes | no | no |
+
+## The UI standard
+
+**Every page has the same shape**: the menu, what you are looking at, its parts as tabs, which day or view, one
+main button, what needs a look, and then the thing itself, already open.
+
+**Adding a module**: if it is about one event, it is a tab in the event. Otherwise it is one line in the menu.
+If it gives people something to do, it gets its own box on Home. Build it from the shared parts; if a part is
+missing, add it to the shared parts first.
+
+**Forms**
+
+- Click the thing itself to change it. The word is always "Edit".
+- Every form is the same panel from the right, and it fills the screen on a phone.
+- The main button says what it does ("Create event", "Approve it").
+- Nothing typed is lost: leaving with changes asks whether to save them.
+- Deleting is at the bottom and says what will be lost first.
+
+**A colour means one thing.** The team has one main colour, purple **#6b35aa**, and everything else varies
+between black and white (confirmed). The brighter #8338ec in the old logo file is not used.
+
+| Meaning | Light | Dark |
+| --- | --- | --- |
+| Main button | `#6b35aa`, white text | `#7a45bd`, white text |
+| Purple text and links | `#6b35aa` | `#c9abf0` |
+| Soft purple (new, coming up) | `#f0e8fa`, text `#46207a` | `#33244a`, text `#dccbf6` |
+| Happening now, or selected | `#17171c`, white text | `#f1f1f3`, text `#17171c` |
+| Wrong, fix it | `#fde8e6`, text `#8f1d13` | `#4a1c1b`, text `#ffb9b1` |
+| Worth a look | `#fdf0d5`, text `#6b4200` | `#413110`, text `#f5d596` |
+| Page | `#ffffff`, text `#17171c` | `#16161a`, text `#f1f1f3` |
+| Box | `#f4f4f6` | `#212127` |
+| Quiet text | `#5f6068` | `#acadb7` |
+
+Each schedule and each project also has a colour of its own, the same on the board, on Live and on phones. A
+name is a pale block; your own is the solid colour. None of them is purple, so they are never mistaken for the
+team colour.
+
+| | Light block, text | Dark block, text | Solid (light, dark) |
+| --- | --- | --- | --- |
+| Blue | `#d8e7fa`, `#0e3257` | `#1a3454`, `#d3e5fc` | `#1d5fa8`, `#2467b3` |
+| Amber | `#ffe3b8`, `#543500` | `#4a3510`, `#ffe0ad` | `#9a5b00`, `#9a5b00` |
+| Teal | `#cdeee6`, `#0c4238` | `#143f38`, `#c3efe5` | `#0f766e`, `#0f766e` |
+| Slate | `#dfe3e8`, `#2b3440` | `#303844`, `#dfe5ec` | `#475569`, `#52627a` |
+| Moss | `#e3ecd0`, `#2f3d12` | `#303c19`, `#dfecc3` | `#4d6b1a`, `#4d6b1a` |
+
+In the app these become tokens in `web/src/index.css`, never colours written in a component. The typeface is
+Archivo; its files must ship with the app, because it has to work without internet.
+
+**Logo.** Two files in [logo/](logo/): `overture-white.png` for dark backgrounds, and `overture-purple.png` for
+white ones, such as a printed schedule. The purple one is the team's logo recoloured to #6b35aa, which Luis
+accepted. Use them as they are.
+
+**Words.** Short, plain sentences. Say what is wrong and where ("Valeria is in Pit 3 and Blue 2"), not a code
+or a count.
+
+## Order of work, once Luis says go
+
+1. **A mockup made from the app's real screens with made-up data, inside this project** (confirmed), so the
+   mockup and the app cannot drift apart. New ideas start there and get real data once they are approved.
+2. The screens, one at a time, on the server and rules that already exist.
+3. Tasks and Announcements, with their own data, permissions and tests.
+4. The guide (`npm run guide`), as each screen changes.
+
+## To settle before building
+
+- **Photos and files on tasks**: where they are kept, how big they can be, and how long they stay. They need
+  to work without internet.
+- **Tasks for a mentor or coach**: the form offers students only. Can mentors and coaches be given tasks too?
+- **Deleting a project**: the mockup lets a mentor do it, and all its tasks go with it. Mentors cannot delete
+  schedules, so should this be coach only?
+- **Covered shifts on the board**: students see a crossed-out name and who covers, as they do today. That
+  tells them a classmate missed a shift, which does not fit "only their own missed shifts". Should students
+  see only the name of the person covering?
