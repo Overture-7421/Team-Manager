@@ -48,5 +48,7 @@ that is a bug in one of them: find out which and fix it, do not leave both.
   other files here are the rules.
 - **Authentication.** Deliberately postponed. See "Identity" in [architecture.md](architecture.md) for the
   placeholder and the one place to replace.
+- **Hosting.** Probably a DigitalOcean server, not started. Student information is private and must be kept
+  secure: read "Hosting and student data" in [architecture.md](architecture.md) first.
 - **More modules.** Only Scheduling exists. The module contract in [modules.md](modules.md) is how the next
   ones should be added.
