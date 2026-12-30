@@ -2,8 +2,8 @@
 
 **Status: first approval, 29 December 2026.** Luis approved a clickable mockup of the whole app as a first
 version and is still checking parts of it; another coach is trying it too. Anything here can change, and none
-of it is built. On 30 December he chose the UI library and a calmer look with fewer colours, and the mockup now
-shows it. He finds it a little plain, so more colour and some movement are being tried: see "Being tried" below.
+of it is built. On 30 December he chose the UI library, and then the look: light, with little purple, a light side
+menu, a colour for each schedule and project, and small movements. The mockup shows it on every screen.
 
 How to use this file:
 
@@ -202,30 +202,52 @@ the version built on Base UI, which is the one Luis compared with two other libr
 hand-written ones go away. Do not add a second UI library, and do not install this one before Luis says the rebuild
 starts.
 
-**Few colours** (confirmed). The team has one main colour, purple **#6b35aa**. Red means something is wrong.
-Everything else is black, white or grey. The brighter #8338ec in the old logo file is not used.
+**The menu is on the left and light** (confirmed), dark in the dark theme.
+
+- From top to bottom: the logo, the pages, the events that are on or coming up under Events (today's says "Today"),
+  and at the bottom the season and you. It stays in place while the page scrolls.
+- The page you are on is a white line with a purple icon.
+- One button makes it narrow, with only icons, so a wide schedule gets the space. It starts narrow in windows of
+  1100 or less. On a phone it is a bar at the bottom.
+
+**Few colours, and each one means one thing** (confirmed). The team has one main colour, purple **#6b35aa**. The
+first version with more colour had too much purple and was tiring to look at, so **purple is only for**: today, what
+is on now, what is yours, the main button, links and the tab you are on. At most one purple box on a page: today's
+event, a student's next shift, or the match in Live. Red only means wrong, late or urgent. Pages and menus are light
+grey, and the things you work with are white boxes on top. The brighter #8338ec in the old logo file is not used.
 
 | Token | What it is for | Light | Dark |
 | --- | --- | --- | --- |
-| `page` | The page | `#ffffff` | `#16161a` |
-| `card` | Boxes, panels, fields | `#ffffff` | `#1e1e24` |
-| `soft` | The shift on now, switches, a row under the mouse | `#f4f4f6` | `#2b2b32` |
-| `line` | Lines and borders | `#dedee3` | `#3a3a43` |
-| `quiet` | Second line of text | `#5f6068` | `#acadb7` |
+| `page` | The page | `#f5f5f7` | `#16161a` |
+| `card` | Boxes, panels, fields | `#ffffff` | `#1f1f25` |
+| `soft` | Switches, columns of the task board, a quiet mark, a button under the mouse | `#ececf0` | `#2c2c34` |
+| `line` | Lines and borders | `#dcdce2` | `#3a3a44` |
+| `quiet` | Second line of text | `#595a63` | `#b0b1bb` |
 | `ink` | Text | `#17171c` | `#f1f1f3` |
-| `menu` | The side menu, with white text | `#17171c` | `#0c0c0e` |
-| `menu-on` | The line of the menu you are on | `#34343d` | `#2c2c35` |
-| `main` | The main button, and the "Now" and "Today" marks, with white text | `#6b35aa` | `#7a45bd` |
-| `link` | Purple text | `#6b35aa` | `#c9abf0` |
-| `mine` | Behind your own name | `#f3edfb` | `#33244a` |
+| `menu` | The side menu | `#ececf0` | `#0c0c0e` |
+| `menu-on` | The line of the menu you are on | `#ffffff` | `#2e2e37` |
+| `menu-hover` | A line of the menu under the mouse | `#dedee5` | `#26262d` |
+| `main` | The main button, "Now", and your own shifts, with white text | `#6b35aa` | `#7a45bd` |
+| `today` | The one purple box, with white text | `#6b35aa` | `#53298a` |
+| `today-quiet` | Second line of text in that box | `#e6d9f7` | `#dccdf0` |
+| `link` | Purple text, and the outline of your own task | `#6b35aa` | `#c9abf0` |
+| `now` | The column of the shift on now | `#f0f0f3` | `#2a2a32` |
 | `bad` | Red text: wrong, late, urgent | `#b42318` | `#ff9d92` |
 | `bad-soft` | Behind red text | `#fdebe9` | `#42211f` |
+| `flash` | The light on a spot that just changed, for a moment | `#cdb0f2` | `#5b3d88` |
 
-Each schedule and each project has a colour of its own, the same everywhere, shown **only as a small dot** next to
-its name. It never fills a box or colours a person's name. The five dots are the same in light and dark: blue
-`#3b7dd8`, amber `#d98a00`, teal `#17998b`, slate `#8a94a3`, moss `#7a9a2e`.
+**Each schedule and each project has a colour of its own**, the same everywhere and in both themes: blue `#3b7dd8`,
+amber `#d98a00`, teal `#17998b`, slate `#8a94a3`, moss `#7a9a2e`. It shows in three ways, always with the name next
+to it:
 
-A colour is never the only sign: a problem also says what is wrong, and the shift on now also says "Now".
+- a **dot**;
+- a **pale strip behind the title** of the schedule's box (24% of the colour over `card`, 28% in dark);
+- a **small label** with the name, on task cards and in lists (26%, 40% in dark).
+
+It never fills a whole box or colours a person's name.
+
+A colour is never the only sign: a problem also says what is wrong, and the shift on now also says "Now". Text on any
+background needs a contrast of at least 4.5 to 1.
 
 **Few sizes** (confirmed that they get standardised; the numbers are how the mockup draws them).
 
@@ -243,26 +265,40 @@ always black on white.
 In the app all of these are tokens in `web/src/index.css`, never numbers or colours written in a component. The
 typeface is Archivo; its files must ship with the app, because it has to work without internet.
 
-**Being tried: more colour, better order and movement.** Luis asked for some colour back (30 December). Two versions,
-some colour and more colour, are drawn for Home and the schedule in a private trial page, next to the look above.
-**Nothing is chosen yet**, so until he picks, the rules above stand. What the trial does:
+**Movement** (confirmed that there is some; the details are how the demo does it). It only explains what just
+happened:
 
-- **Colour.** Today's event, or a student's next shift, sits in a purple box. The title of each schedule has a light
-  tint of that schedule's colour, and a project's name is a small label in its colour. The shift on now is a light
-  purple column, and your own shifts are solid purple. Red still only means something is wrong, so "Sent back" stops
-  being red.
-- **Order.** On Home, what was announced comes first, and writing a new one opens from a button.
-- **Movement.** It only explains what just happened: a panel slides in, the list of people grows from the spot you
-  pressed, a finished task folds away, a spot that changed lights up once, publishing draws a small check. About a
-  third of a second at most (that light fades slower), and leaving is faster than arriving. Nothing moves when a page opens or when you change
-  day or person. If someone's computer asks for less motion, things only fade.
-- **Keyboard.** Escape closes a panel or a list and puts you back where you were.
+- a panel slides in, a list grows from the button you pressed, a finished task folds away, a message comes up;
+- a spot that changed lights up once, and publishing draws a small check;
+- about a third of a second at most (that light fades slower), and leaving is faster than arriving;
+- nothing moves when a page opens, or when you change the day, the view or the person;
+- if someone's device asks for less motion, things only fade.
 
-The guides used for this are in [design-skills.md](design-skills.md).
+Escape closes a panel or a list and puts you back where you were. The guides used for all this are in
+[design-skills.md](design-skills.md).
 
-**Logo.** Two files in [logo/](logo/): `overture-white.png` for dark backgrounds, and `overture-purple.png` for
-white ones, such as a printed schedule. The purple one is the team's logo recoloured to #6b35aa, which Luis
-accepted. Use them as they are.
+**How Tasks looks** (redrawn on 30 December at Luis's request)
+
+- The projects are the tabs, with a "+" to add one. Under them, one line with everything else: Board or By person,
+  what needs a look ("2 late tasks", "3 to review"), the area, and New task.
+- A card says the title, then the project's label and its marks (Urgent, Sent back, Waiting), then who has it, the
+  steps done, the comments and the date. A late date is red and says "Late".
+- **Your own tasks have a purple outline and say "You"**, on a white card like the others.
+
+**How Live looks** (redrawn on 30 December at Luis's request)
+
+- One purple box with the match on now, Next match, when the next shift starts, and Show on a TV.
+- Each schedule is a box with its colour, who is on now and who is next. "Now Q9–16" opens the choice of another
+  shift by hand.
+- "Didn't show" is a quiet button on each name. It crosses the name out, says in red that nobody covers yet, and
+  offers five students who are going and free right then, fewest shifts that day first. "Someone else" shows
+  everyone else who is free, mentors and coaches included. Whoever is marked as not there is never offered.
+- Once covered, the name you read is the person who is really there, with "for" and the other name under it.
+  Students never get that second line (see Students).
+
+**Logo.** Two files in [logo/](logo/): `overture-purple.png` for light backgrounds, such as the menu and a printed
+schedule, and `overture-white.png` for dark ones, such as the dark theme and the TV. The purple one is
+the team's logo recoloured to #6b35aa, which Luis accepted. Use them as they are.
 
 **Words.** Short, plain sentences. Say what is wrong and where ("Valeria is in Pit 3 and Blue 2"), not a code
 or a count.
