@@ -194,6 +194,7 @@ To design with Luis before the first deployment:
 - A database that cannot be reached from outside the server, and backups that are encrypted, with a decision
   on who can open them.
 - What is kept about a student, for how long, and what happens when they leave the team.
-- Uploaded photos and files that only signed-in people can open.
+- Uploaded photos and files. What to do is decided, see "Photos and files" in [redesign.md](redesign.md): our own
+  server, only signed-in people can open them, and they are in the backups.
 - **Venues with no internet.** The app must keep working there, and a hosted server cannot be reached without a
   connection, so this has to be solved together with hosting.

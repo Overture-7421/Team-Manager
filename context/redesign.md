@@ -2,7 +2,8 @@
 
 **Status: first approval, 29 December 2026.** Luis approved a clickable mockup of the whole app as a first
 version and is still checking parts of it; another coach is trying it too. Anything here can change, and none
-of it is built.
+of it is built. On 30 December he chose the UI library and a calmer look with fewer colours, and the mockup now
+shows it.
 
 How to use this file:
 
@@ -132,8 +133,21 @@ Who has the task decides who reviews it (confirmed):
   done task again.
 - Closing the panel never approves or sends anything. It only offers to keep what was typed.
 
-**Photos and files are kept as long as we can** (confirmed). Nothing removes them by age. They go only when
-someone deletes the task, its project or its season.
+**Photos and files** (confirmed)
+
+- They are **kept as long as we can**. Nothing removes them by age. They go only when someone deletes the task,
+  its project or its season.
+- They live in a folder on **our own server**, next to the database, which only remembers where each one is. No
+  outside storage service, so there is nothing extra to pay for, and photos keep working wherever the app runs
+  without internet.
+- **Only signed-in people can open one.** The folder is not part of what the website serves to everyone, and the
+  server checks who is asking every time. There is never a public link.
+- A photo is made smaller when it is added, to about 300 KB, and **its location and other hidden data are
+  removed**. Other files can be up to 10 MB. A video is added as a link.
+- A backup every week, plus an encrypted copy kept somewhere else. A backup always holds the photos and the
+  database together, because one is no use without the other.
+
+This needs real sign-in first: today anyone can pick any name. Do not store real photos before that.
 
 **Deleting.** Deleting a task removes its checklist, comments and files, and frees the tasks that waited for
 it. Deleting a project deletes its tasks. Deleting a person takes them off their open tasks. Deleting a season
@@ -182,35 +196,52 @@ missing, add it to the shared parts first.
 - Nothing typed is lost: leaving with changes asks whether to save them.
 - Deleting is at the bottom and says what will be lost first.
 
-**A colour means one thing.** The team has one main colour, purple **#6b35aa**, and everything else varies
-between black and white (confirmed). The brighter #8338ec in the old logo file is not used.
+**Pieces come from shadcn/ui** (confirmed): buttons, side panels, tables, tabs, calendar, search for people. Use
+the version built on Base UI, which is the one Luis compared with two other libraries. Its code is copied into
+`web/src/components/ui`, so it is ours to change. When a screen is rebuilt it uses these pieces and the old
+hand-written ones go away. Do not add a second UI library, and do not install this one before Luis says the rebuild
+starts.
 
-| Meaning | Light | Dark |
-| --- | --- | --- |
-| Main button | `#6b35aa`, white text | `#7a45bd`, white text |
-| Purple text and links | `#6b35aa` | `#c9abf0` |
-| Soft purple (new, coming up) | `#f0e8fa`, text `#46207a` | `#33244a`, text `#dccbf6` |
-| Happening now, or selected | `#17171c`, white text | `#f1f1f3`, text `#17171c` |
-| Wrong, fix it | `#fde8e6`, text `#8f1d13` | `#4a1c1b`, text `#ffb9b1` |
-| Worth a look | `#fdf0d5`, text `#6b4200` | `#413110`, text `#f5d596` |
-| Page | `#ffffff`, text `#17171c` | `#16161a`, text `#f1f1f3` |
-| Box | `#f4f4f6` | `#212127` |
-| Quiet text | `#5f6068` | `#acadb7` |
+**Few colours** (confirmed). The team has one main colour, purple **#6b35aa**. Red means something is wrong.
+Everything else is black, white or grey. The brighter #8338ec in the old logo file is not used.
 
-Each schedule and each project also has a colour of its own, the same on the board, on Live and on phones. A
-name is a pale block; your own is the solid colour. None of them is purple, so they are never mistaken for the
-team colour.
-
-| | Light block, text | Dark block, text | Solid (light, dark) |
+| Token | What it is for | Light | Dark |
 | --- | --- | --- | --- |
-| Blue | `#d8e7fa`, `#0e3257` | `#1a3454`, `#d3e5fc` | `#1d5fa8`, `#2467b3` |
-| Amber | `#ffe3b8`, `#543500` | `#4a3510`, `#ffe0ad` | `#9a5b00`, `#9a5b00` |
-| Teal | `#cdeee6`, `#0c4238` | `#143f38`, `#c3efe5` | `#0f766e`, `#0f766e` |
-| Slate | `#dfe3e8`, `#2b3440` | `#303844`, `#dfe5ec` | `#475569`, `#52627a` |
-| Moss | `#e3ecd0`, `#2f3d12` | `#303c19`, `#dfecc3` | `#4d6b1a`, `#4d6b1a` |
+| `page` | The page | `#ffffff` | `#16161a` |
+| `card` | Boxes, panels, fields | `#ffffff` | `#1e1e24` |
+| `soft` | The shift on now, switches, a row under the mouse | `#f4f4f6` | `#2b2b32` |
+| `line` | Lines and borders | `#dedee3` | `#3a3a43` |
+| `quiet` | Second line of text | `#5f6068` | `#acadb7` |
+| `ink` | Text | `#17171c` | `#f1f1f3` |
+| `menu` | The side menu, with white text | `#17171c` | `#0c0c0e` |
+| `menu-on` | The line of the menu you are on | `#34343d` | `#2c2c35` |
+| `main` | The main button, and the "Now" and "Today" marks, with white text | `#6b35aa` | `#7a45bd` |
+| `link` | Purple text | `#6b35aa` | `#c9abf0` |
+| `mine` | Behind your own name | `#f3edfb` | `#33244a` |
+| `bad` | Red text: wrong, late, urgent | `#b42318` | `#ff9d92` |
+| `bad-soft` | Behind red text | `#fdebe9` | `#42211f` |
 
-In the app these become tokens in `web/src/index.css`, never colours written in a component. The typeface is
-Archivo; its files must ship with the app, because it has to work without internet.
+Each schedule and each project has a colour of its own, the same everywhere, shown **only as a small dot** next to
+its name. It never fills a box or colours a person's name. The five dots are the same in light and dark: blue
+`#3b7dd8`, amber `#d98a00`, teal `#17998b`, slate `#8a94a3`, moss `#7a9a2e`.
+
+A colour is never the only sign: a problem also says what is wrong, and the shift on now also says "Now".
+
+**Few sizes** (confirmed that they get standardised; the numbers are how the mockup draws them).
+
+| | Values |
+| --- | --- |
+| Text | 28 page title, 20 the one big thing, 16 box title, 14 normal, 13 second line. 40 only for the match on now and a student's next shift |
+| Thickness | 400 normal, 500 buttons and what a line is about, 600 titles |
+| Space | 4, 8, 12, 16, 24, 32, 48 |
+| Corners | 8 buttons and fields, 12 boxes and panels, 4 tick boxes and small pictures, round for marks and dots |
+| Things to press | 36 high on a computer, 44 on a phone, when signing in, and for the match buttons in Live. Text you type is 16 on a phone |
+
+Two screens have sizes of their own: the TV view, which is big and always dark, and the printed schedule, which is
+always black on white.
+
+In the app all of these are tokens in `web/src/index.css`, never numbers or colours written in a component. The
+typeface is Archivo; its files must ship with the app, because it has to work without internet.
 
 **Logo.** Two files in [logo/](logo/): `overture-white.png` for dark backgrounds, and `overture-purple.png` for
 white ones, such as a printed schedule. The purple one is the team's logo recoloured to #6b35aa, which Luis
@@ -226,9 +257,3 @@ or a count.
 2. The screens, one at a time, on the server and rules that already exist.
 3. Tasks and Announcements, with their own data, permissions and tests.
 4. The guide (`npm run guide`), as each screen changes.
-
-## To settle before building
-
-- **Photos and files on tasks**: where they are kept and how big they can be. They are kept as long as we can,
-  so they must be in the backups, and they need to work without internet. They can show students, so only
-  signed-in people may open them (see "Hosting and student data" in [architecture.md](architecture.md)).
