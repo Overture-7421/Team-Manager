@@ -1,7 +1,8 @@
 # Redesign: decided, not built yet
 
 **Status: first approval, 29 December 2026.** Luis approved a clickable mockup of the whole app as a first
-version and is still checking parts of it. Anything here can change, and none of it is built.
+version and is still checking parts of it; another coach is trying it too. Anything here can change, and none
+of it is built.
 
 How to use this file:
 
@@ -65,8 +66,12 @@ are still shifts.
 
 ## Students
 
-- They see everyone's shifts on published schedules, but only their **own** missed shifts (confirmed). See
-  "To settle" for what the board shows when someone is covered.
+- They see everyone's shifts on published schedules, but only their **own** missed shifts (confirmed).
+- **When someone is covered, students see only the name of the person covering** (confirmed): no crossed-out
+  name, no "covering". The server must leave the rest out, not only the screen: today it sends students every
+  no-show of a published schedule (`absences`).
+  - If nobody covers yet, students keep seeing the name from the plan.
+  - A student who covers sees "covering" on that shift, without whose it was.
 - They can change **only their password**, not their name or email (confirmed). Mentors and coaches also only
   change their password from their own menu; names and emails are changed in People.
 - They cannot create tasks **for now** (confirmed).
@@ -82,7 +87,8 @@ Works like Monday.com or ClickUp, but around projects.
 
 - A task belongs to a **project** ("FRC robot", "Outreach"). A project belongs to a **season**, not to an
   event, and mixes areas (confirmed).
-- Mentors and coaches create projects and tasks. In an archived season both are read-only.
+- Mentors and coaches create and edit projects and tasks. **Only a coach deletes a project** (confirmed),
+  because its tasks go with it. In an archived season both are read-only.
 
 **A task**
 
@@ -90,28 +96,44 @@ Works like Monday.com or ClickUp, but around projects.
   person.
 - It has a title, a project, areas, a due date, the people doing it, what it needs, and (confirmed) a
   **checklist, photos or files, comments, a priority** and **other tasks it waits for**.
+- **Students, mentors and coaches can all be given tasks** (confirmed). The form lists students first; type a
+  name to find a mentor or a coach.
 - Priorities are Urgent, Normal and Low.
 - A task that waits for another **cannot start** until that one is done. Two tasks can never wait for each
   other.
 - Everyone sees every task and can comment. The people doing it, mentors and coaches tick and add checklist
   steps.
-- A student can take a task that nobody has, but not one that belongs to someone else.
+- Anyone can take a task that nobody has. A student cannot take one that belongs to someone else.
+- Done shows the last finished task first.
 - Everything that happens to a task is kept in order, with who and when, under "What happened".
 
 **Review**
 
-- **A student never marks a task as done.** They send it for review, and a mentor or coach approves it
-  (confirmed).
-- **Any mentor or coach can review**, unless one person was asked (confirmed). Then it appears only on that
-  person's Home, and other mentors cannot approve it. **A coach can always approve it** (confirmed).
+Who has the task decides who reviews it (confirmed):
+
+| The task is for | Who marks it as done |
+| --- | --- |
+| A student | They send it for review. Any mentor or coach approves it, or the one person asked |
+| A mentor | They send it for review. Only a coach approves it |
+| A coach | They finish it themselves, with no review |
+
+- If one person was asked, it appears only on that person's Home, and other mentors cannot approve it. **A
+  coach can always approve it** (confirmed).
+- If a mentor shares a task with students, it counts as a mentor's: a coach reviews it. If a coach is on the
+  task, the coach can finish it.
+- A mentor who was asked to review stops being the reviewer if a mentor is put on the task.
 - **A student can ask for a specific reviewer** when sending it, so the same people are not swamped
   (confirmed). Each name shows how many reviews it already has waiting. If a mentor or coach chose the
   reviewer on the task, the student cannot change it.
 - **Sending it back needs a note**, and the task returns to Doing, marked "Sent back".
 - It can be sent with checklist steps not ticked. The reviewer is told how many.
-- If the person asked leaves the team, any mentor or coach can review it.
-- A student can take a task back while it waits for review. A mentor or coach can open a done task again.
+- If the person asked leaves the team, it goes back to anyone who could review it.
+- Students and mentors can take their own task back while it waits for review. A mentor or coach can open a
+  done task again.
 - Closing the panel never approves or sends anything. It only offers to keep what was typed.
+
+**Photos and files are kept as long as we can** (confirmed). Nothing removes them by age. They go only when
+someone deletes the task, its project or its season.
 
 **Deleting.** Deleting a task removes its checklist, comments and files, and frees the tasks that waited for
 it. Deleting a project deletes its tasks. Deleting a person takes them off their open tasks. Deleting a season
@@ -134,9 +156,12 @@ To add to `can()` and to the matrix when they are built. The server enforces all
 | | Coach | Mentor | Student |
 | --- | :-: | :-: | :-: |
 | See projects and tasks, comment | yes | yes | yes |
-| Create, edit and delete projects and tasks | yes | yes | no |
-| Take a task nobody has, work on their own, send it for review | yes | yes | yes |
-| Approve a task or send it back | yes, any | yes, unless someone else was asked | no |
+| Create and edit projects; create, edit and delete tasks | yes | yes | no |
+| Delete a project | yes | no | no |
+| Take a task nobody has, work on their own | yes | yes | yes |
+| Finish their own task | yes, no review | sends it to a coach | sends it for review |
+| Approve a student's task or send it back | yes, any | yes, unless someone else was asked | no |
+| Approve a mentor's task or send it back | yes | no | no |
 | Write an announcement | yes | yes, waits for a coach | no |
 | Approve an announcement | yes | no | no |
 
@@ -204,11 +229,6 @@ or a count.
 
 ## To settle before building
 
-- **Photos and files on tasks**: where they are kept, how big they can be, and how long they stay. They need
-  to work without internet.
-- **Tasks for a mentor or coach**: the form offers students only. Can mentors and coaches be given tasks too?
-- **Deleting a project**: the mockup lets a mentor do it, and all its tasks go with it. Mentors cannot delete
-  schedules, so should this be coach only?
-- **Covered shifts on the board**: students see a crossed-out name and who covers, as they do today. That
-  tells them a classmate missed a shift, which does not fit "only their own missed shifts". Should students
-  see only the name of the person covering?
+- **Photos and files on tasks**: where they are kept and how big they can be. They are kept as long as we can,
+  so they must be in the backups, and they need to work without internet. They can show students, so only
+  signed-in people may open them (see "Hosting and student data" in [architecture.md](architecture.md)).
