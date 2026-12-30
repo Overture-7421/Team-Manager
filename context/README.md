@@ -12,6 +12,7 @@ what the team asked for, why things are shaped the way they are, and what must s
 | [modules.md](modules.md) | adding a new module |
 | [collaboration.md](collaboration.md) | doing anything at all: branches, pull requests, shared files, what never to do |
 | [redesign.md](redesign.md) | planning a new screen, a new module or a design change: what the app is going to become |
+| [design-skills.md](design-skills.md) | designing or restyling a screen: the design guides our Claudes share, and how to install them |
 
 ## The rules that matter most
 

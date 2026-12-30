@@ -3,7 +3,7 @@
 **Status: first approval, 29 December 2026.** Luis approved a clickable mockup of the whole app as a first
 version and is still checking parts of it; another coach is trying it too. Anything here can change, and none
 of it is built. On 30 December he chose the UI library and a calmer look with fewer colours, and the mockup now
-shows it.
+shows it. He finds it a little plain, so more colour and some movement are being tried: see "Being tried" below.
 
 How to use this file:
 
@@ -242,6 +242,23 @@ always black on white.
 
 In the app all of these are tokens in `web/src/index.css`, never numbers or colours written in a component. The
 typeface is Archivo; its files must ship with the app, because it has to work without internet.
+
+**Being tried: more colour, better order and movement.** Luis asked for some colour back (30 December). Two versions,
+some colour and more colour, are drawn for Home and the schedule in a private trial page, next to the look above.
+**Nothing is chosen yet**, so until he picks, the rules above stand. What the trial does:
+
+- **Colour.** Today's event, or a student's next shift, sits in a purple box. The title of each schedule has a light
+  tint of that schedule's colour, and a project's name is a small label in its colour. The shift on now is a light
+  purple column, and your own shifts are solid purple. Red still only means something is wrong, so "Sent back" stops
+  being red.
+- **Order.** On Home, what was announced comes first, and writing a new one opens from a button.
+- **Movement.** It only explains what just happened: a panel slides in, the list of people grows from the spot you
+  pressed, a finished task folds away, a spot that changed lights up once, publishing draws a small check. About a
+  third of a second at most (that light fades slower), and leaving is faster than arriving. Nothing moves when a page opens or when you change
+  day or person. If someone's computer asks for less motion, things only fade.
+- **Keyboard.** Escape closes a panel or a list and puts you back where you were.
+
+The guides used for this are in [design-skills.md](design-skills.md).
 
 **Logo.** Two files in [logo/](logo/): `overture-white.png` for dark backgrounds, and `overture-purple.png` for
 white ones, such as a printed schedule. The purple one is the team's logo recoloured to #6b35aa, which Luis
