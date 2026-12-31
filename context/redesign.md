@@ -45,7 +45,7 @@ If the mockup and `domain.md` disagree about a rule not listed below, `domain.md
 | Checks tab with a count | **"To look at"**: each problem as a short sentence above the board. Clicking it goes to the spot |
 | Publish one schedule at a time | One button publishes every schedule of the day that is ready, and says which ones |
 | No student profile | Students have **Me**: their shifts, the events they are going to, their own missed shifts |
-| All, FRC, FTC and FLL buttons on Events | They stay, and Tasks is sorted the same way, plus Whole team |
+| All, FRC, FTC and FLL buttons on Events | They stay. Tasks has folders instead |
 | Nothing | **Tasks** and **Announcements** (below) |
 | Dialogs of several kinds | One form panel that slides in from the right |
 
@@ -103,13 +103,24 @@ Works like Monday.com or ClickUp, but around projects.
 
 - A task belongs to a **project** ("FRC robot", "Outreach"). A project belongs to a **season**, not to an
   event, and mixes areas (confirmed).
-- **Projects are sorted in folders: FRC, FTC, FLL and Whole team** (asked for by Luis on 31 December, so it is less
-  confusing than a row of tabs). A project is in exactly one, chosen when it is created, and it can be moved later.
-  What belongs to more than one program, like Outreach or Sponsors, goes in Whole team. A folder can hold several
-  projects: "FRC robot" and "FRC pit".
-- The folder is a category, not a wall, like programs everywhere else ([domain.md](domain.md)): anyone can be given
-  a task from any folder, and everyone who can see projects sees all four.
-- The four folders are fixed. Nobody creates, renames or deletes one.
+- **Projects are kept in folders, and folders only keep things in order** (confirmed). A folder never decides who sees
+  what.
+  - A season starts with three: FRC, FTC and Whole team. Mentors and coaches **add their own**, like "Business"
+    (confirmed). There is no FLL folder, because FLL will hardly use tasks, and no "Everything" (both confirmed).
+  - A project is in one folder, whichever suits it, and can be moved. A project for FTC can sit in Business.
+  - A folder can be renamed. It can be deleted only when it is empty, so nothing is lost by accident. Two folders of a
+    season cannot have the same name.
+- **Each project says who it is for** (confirmed), and students only see the projects that are for them:
+  1. a **program**: FRC, FTC, or the whole team;
+  2. **areas**, if it is only for some: a robot project for Software and Mechanical. None chosen means all of them;
+  3. **people added by name**, for one person without the rest of their area.
+
+  A student sees a project when their program **and** their area match, or when they were added by name. Mentors and
+  coaches see every project.
+- The form says in words who will see it before it is saved ("2 students see it. Regina and Mateo.").
+- **Whoever has a task in a project sees that project** (drawn on 31 December, not confirmed). Choosing someone from
+  outside for a task says so and adds them by name. If the project changes and leaves out someone who still has an
+  open task there, they stay, added by name.
 - Mentors and coaches create and edit projects and tasks. **Only a coach deletes a project** (confirmed),
   because its tasks go with it. In an archived season both are read-only.
 
@@ -119,14 +130,14 @@ Works like Monday.com or ClickUp, but around projects.
   person.
 - It has a title, a project, areas, a due date, the people doing it, what it needs, and (confirmed) a
   **checklist, photos or files, comments, a priority** and **other tasks it waits for**.
-- **Students, mentors and coaches can all be given tasks** (confirmed). The form lists students first; type a
-  name to find a mentor or a coach.
+- **Students, mentors and coaches can all be given tasks** (confirmed). The form lists the project's
+  students first; type a name to find anyone else.
 - Priorities are Urgent, Normal and Low.
 - A task that waits for another **cannot start** until that one is done. Two tasks can never wait for each
   other.
-- Everyone sees every task and can comment. The people doing it, mentors and coaches tick and add checklist
-  steps.
-- Anyone can take a task that nobody has. A student cannot take one that belongs to someone else.
+- Everyone who sees a project sees its tasks and can comment. The people doing it, mentors and coaches tick and add
+  checklist steps.
+- Anyone who sees a task that nobody has can take it. A student cannot take one that belongs to someone else.
 - Done shows the last finished task first.
 - Everything that happens to a task is kept in order, with who and when, under "What happened".
 
@@ -172,18 +183,32 @@ Who has the task decides who reviews it (confirmed):
 This needs real sign-in first: today anyone can pick any name. Do not store real photos before that.
 
 **Deleting.** Deleting a task removes its checklist, comments and files, and frees the tasks that waited for
-it. Deleting a project deletes its tasks. Deleting a person takes them off their open tasks. Deleting a season
-deletes its projects and tasks.
+it. Deleting a project deletes its tasks. Deleting a person takes them off their open tasks and their projects.
+Deleting a season deletes its folders, projects and tasks.
 
 ## Announcements (new)
 
 - Coaches and mentors write them. **A mentor's announcement needs a coach's approval** (confirmed). A coach's
   goes out at once.
 - They go to everyone, one program, or the people going to an event.
-- A coach can fix the text before posting it. If the coach says no, it stays on the mentor's Home as "Not
-  posted", so it does not just disappear.
+- **Whoever writes one can keep it at the top of Home between two dates** (confirmed): today, until the event ends, or
+  days they choose. **Until the last day ends, students cannot dismiss it.** Practices are not in the app: an
+  announcement with dates covers them (confirmed).
+
+The rest is how the mockup draws it:
+
+- **On a student's Home, what to read now is in a box right under the top one**: the ones with dates, each saying until
+  when, and any they have not read. At most three, plus every unread one; the others are behind "See more".
+- "Got it" marks one as read. One with dates stays where it is. One without dates moves down to the list of
+  announcements, where it can be dismissed. A dismissed one can be put back.
+- If the first day is later, nobody but mentors and coaches sees it before then. After the last day it moves down to the
+  list, where it can be dismissed.
+- A coach can fix the text and the dates before posting a mentor's. If the coach says no, it stays on the mentor's Home
+  as "Not posted", so it does not just disappear.
+- A coach can edit or remove any. A mentor can edit their own while it waits for a coach; once it is posted they can
+  only remove it, and a coach changes it. If the words change, it is new again for everyone.
+- Leaving the form offers to keep what was written, for the next time. It never posts it.
 - Students see only what is posted.
-- People remove their own. A coach can remove any.
 
 ## Who can do what (new actions)
 
@@ -191,15 +216,22 @@ To add to `can()` and to the matrix when they are built. The server enforces all
 
 | | Coach | Mentor | Student |
 | --- | :-: | :-: | :-: |
-| See projects and tasks, comment | yes | yes | yes |
-| Create and edit projects; create, edit and delete tasks | yes | yes | no |
+| See projects and their tasks, comment | yes | yes | only the projects for them |
+| Create and edit folders and projects; create, edit and delete tasks | yes | yes | no |
+| Delete an empty folder | yes | yes | no |
 | Delete a project | yes | no | no |
 | Take a task nobody has, work on their own | yes | yes | yes |
 | Finish their own task | yes, no review | sends it to a coach | sends it for review |
 | Approve a student's task or send it back | yes, any | yes, unless someone else was asked | no |
 | Approve a mentor's task or send it back | yes | no | no |
-| Write an announcement | yes | yes, waits for a coach | no |
+| Write an announcement, with or without dates | yes | yes, waits for a coach | no |
+| Edit an announcement | yes, any | their own, while it waits | no |
+| Remove an announcement | yes, any | their own | no |
 | Approve an announcement | yes | no | no |
+
+**Which projects a student sees is a permission, not a filter on the screen.** The server leaves the rest out of
+everything it sends: projects, tasks, names, comments, files and counts. The same goes for an announcement that is not
+posted yet, starts later, or is for someone else.
 
 ## The UI standard
 
@@ -259,14 +291,13 @@ grey, and the things you work with are white boxes on top. The brighter #8338ec 
 | `flash` | The light on a spot that just changed, for a moment | `#cdb0f2` | `#5b3d88` |
 
 **Each schedule has a colour of its own**, the same everywhere and in both themes: blue `#3b7dd8`, amber `#d98a00`,
-teal `#17998b`, slate `#8a94a3`, moss `#7a9a2e`. **A project takes the colour of its folder** (drawn on 31 December,
-not confirmed): FRC blue, FTC amber, FLL moss, Whole team teal. That way there are never more than four, however many
-projects there are. A colour shows in these ways, always with the name next to it:
+teal `#17998b`, slate `#8a94a3`, moss `#7a9a2e`. **A project takes the colour of the program it is for**, in
+whichever folder it is (drawn on 31 December, not confirmed): FRC blue, FTC amber, whole team teal. That way there are
+never more than three, however many projects there are. A colour shows in these ways, always with the name next to it:
 
-- a **dot**;
+- a **dot**, also before each project in Tasks (folders are grey, because they mean nothing by themselves);
 - a **pale strip behind the title** of the schedule's box (24% of the colour over `card`, 28% in dark);
-- a **small label** with the name, on task cards and in lists (26%, 40% in dark);
-- a **folder icon**, in Tasks.
+- a **small label** with the name, on task cards and in lists (26%, 40% in dark).
 
 It never fills a whole box or colours a person's name.
 
@@ -301,17 +332,20 @@ happened:
 Escape closes a panel or a list and puts you back where you were. The guides used for all this are in
 [design-skills.md](design-skills.md).
 
-**How Tasks looks** (redrawn on 30 December, and with folders on 31 December, both at Luis's request)
+**How Tasks looks** (redrawn on 30 and 31 December, at Luis's request)
 
-- **A list on the left**: Everything, then the four folders with their projects under them, then New project. Each line
-  says how many open tasks it has. Click a folder for all its tasks, or a project for only that one. The arrow closes
-  a folder. On a narrow window the list goes on top of the board.
-- Staff see a folder with no projects when its program is part of the season, with a button to add the first one.
-  Students only see folders that have projects.
-- New task is at the top right, and starts in the project or folder that is open. So does New project.
+- **A list on the left.** On top, the three ways to add, easy to see (confirmed): New task, the main button, and under
+  it New project and New folder. Then **My tasks**, then the folders with their projects under them. Each line says how
+  many open tasks it has. Click a folder for all its tasks, or a project for only that one. The arrow closes a folder.
+  On a narrow window the list goes on top of the board.
+- It opens on My tasks: yours, and the ones waiting for your review.
+- Under the title of a project it says who it is for ("For FTC Software and Mechanical, plus Regina"), with Edit next
+  to it. A folder has Edit in the same place.
+- Students only see folders that have a project for them, and the numbers count only what they can see.
+- A new task or project starts in the folder that is open.
 - One line above the board has the rest: Board or By person, what needs a look ("2 late tasks", "3 to review") and the
-  area. They count and filter only what is open on the left.
-- On a phone, "Everyone's" has a row of buttons instead: Everything, FRC, FTC, FLL, Whole team. "Mine" has none.
+  area. They count and filter only what is open on the left. My tasks does not have it.
+- On a phone, "Everyone's" has a row of buttons instead, one for each folder you can see. "Mine" has none.
 - A card says the title, then the project's label and its marks (Urgent, Sent back, Waiting), then who has it, the
   steps done, the comments and the date. A late date is red and says "Late".
 - **Your own tasks have a purple outline and say "You"**, on a white card like the others.
