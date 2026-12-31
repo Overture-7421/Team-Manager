@@ -118,8 +118,8 @@ Works like Monday.com or ClickUp, but around projects.
   A student sees a project when their program **and** their area match, or when they were added by name. Mentors and
   coaches see every project.
 - The form says in words who will see it before it is saved ("2 students see it. Regina and Mateo.").
-- **Whoever has a task in a project sees that project** (drawn on 31 December, not confirmed). Choosing someone from
-  outside for a task says so and adds them by name. If the project changes and leaves out someone who still has an
+- **Whoever has a task in a project sees that project.** Choosing someone from outside for a task says so and adds them
+  to the project by name (confirmed). If the project changes and leaves out someone who still has an
   open task there, they stay, added by name.
 - Mentors and coaches create and edit projects and tasks. **Only a coach deletes a project** (confirmed),
   because its tasks go with it. In an archived season both are read-only.
@@ -205,8 +205,8 @@ The rest is how the mockup draws it:
   list, where it can be dismissed.
 - A coach can fix the text and the dates before posting a mentor's. If the coach says no, it stays on the mentor's Home
   as "Not posted", so it does not just disappear.
-- A coach can edit or remove any. A mentor can edit their own while it waits for a coach; once it is posted they can
-  only remove it, and a coach changes it. If the words change, it is new again for everyone.
+- A coach can edit or remove any. **A mentor can edit or remove their own, also after it is posted** (confirmed). The
+  change goes out at once, without another approval. If the words change, it is new again for everyone.
 - Leaving the form offers to keep what was written, for the next time. It never posts it.
 - Students see only what is posted.
 
@@ -225,7 +225,7 @@ To add to `can()` and to the matrix when they are built. The server enforces all
 | Approve a student's task or send it back | yes, any | yes, unless someone else was asked | no |
 | Approve a mentor's task or send it back | yes | no | no |
 | Write an announcement, with or without dates | yes | yes, waits for a coach | no |
-| Edit an announcement | yes, any | their own, while it waits | no |
+| Edit an announcement | yes, any | their own, also after it is posted | no |
 | Remove an announcement | yes, any | their own | no |
 | Approve an announcement | yes | no | no |
 
@@ -338,7 +338,7 @@ Escape closes a panel or a list and puts you back where you were. The guides use
   it New project and New folder. Then **My tasks**, then the folders with their projects under them. Each line says how
   many open tasks it has. Click a folder for all its tasks, or a project for only that one. The arrow closes a folder.
   On a narrow window the list goes on top of the board.
-- It opens on My tasks: yours, and the ones waiting for your review.
+- It opens on My tasks (confirmed): yours, and the ones waiting for your review.
 - Under the title of a project it says who it is for ("For FTC Software and Mechanical, plus Regina"), with Edit next
   to it. A folder has Edit in the same place.
 - Students only see folders that have a project for them, and the numbers count only what they can see.
