@@ -65,6 +65,20 @@ are still shifts.
   (confirmed). Any later module with something to do gets its own box the same way.
 - The menu shows how many tasks need you.
 
+**On a day with no event** (drawn on 31 December because Luis asked to see it; he is still looking at it), Home keeps
+the same shape, with the same boxes in the same style:
+
+- **The top box is always about the event.** Purple when it is today; white when it is coming, with how many days are
+  left ("in 4 days", "tomorrow").
+  - Coaches and mentors also see how many of its schedules are published and whether the day info is filled in.
+  - A student sees the next event **they** go to.
+- **Tasks move up for students**, right after the top box (and new announcements, on a phone), because that is what
+  there is to do. Under them: "Get ready for ..." (shirt, time, where to meet, what to bring) and their own shifts at
+  that event, only what is published.
+- "Coming up" leaves out the event that is already in the top box.
+- Live is not in the phone's bar, because there is nothing to run. The student's Schedule shows the next event.
+- With no event left, the top box says so: "No more events this season", or "No events in this season yet".
+
 ## Students
 
 - They see everyone's shifts on published schedules, but only their **own** missed shifts (confirmed).
