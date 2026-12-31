@@ -3,7 +3,7 @@
 **Status: first approval, 29 December 2026.** Luis approved a clickable mockup of the whole app as a first
 version and is still checking parts of it; another coach is trying it too. Anything here can change, and none
 of it is built. On 30 December he chose the UI library, and then the look: light, with little purple, a light side
-menu, a colour for each schedule and project, and small movements. The mockup shows it on every screen.
+menu, a few set colours for schedules and projects, and small movements. The mockup shows it on every screen.
 
 How to use this file:
 
@@ -45,6 +45,7 @@ If the mockup and `domain.md` disagree about a rule not listed below, `domain.md
 | Checks tab with a count | **"To look at"**: each problem as a short sentence above the board. Clicking it goes to the spot |
 | Publish one schedule at a time | One button publishes every schedule of the day that is ready, and says which ones |
 | No student profile | Students have **Me**: their shifts, the events they are going to, their own missed shifts |
+| All, FRC, FTC and FLL buttons on Events | They stay, and Tasks is sorted the same way, plus Whole team |
 | Nothing | **Tasks** and **Announcements** (below) |
 | Dialogs of several kinds | One form panel that slides in from the right |
 
@@ -102,6 +103,13 @@ Works like Monday.com or ClickUp, but around projects.
 
 - A task belongs to a **project** ("FRC robot", "Outreach"). A project belongs to a **season**, not to an
   event, and mixes areas (confirmed).
+- **Projects are sorted in folders: FRC, FTC, FLL and Whole team** (asked for by Luis on 31 December, so it is less
+  confusing than a row of tabs). A project is in exactly one, chosen when it is created, and it can be moved later.
+  What belongs to more than one program, like Outreach or Sponsors, goes in Whole team. A folder can hold several
+  projects: "FRC robot" and "FRC pit".
+- The folder is a category, not a wall, like programs everywhere else ([domain.md](domain.md)): anyone can be given
+  a task from any folder, and everyone who can see projects sees all four.
+- The four folders are fixed. Nobody creates, renames or deletes one.
 - Mentors and coaches create and edit projects and tasks. **Only a coach deletes a project** (confirmed),
   because its tasks go with it. In an archived season both are read-only.
 
@@ -250,13 +258,15 @@ grey, and the things you work with are white boxes on top. The brighter #8338ec 
 | `bad-soft` | Behind red text | `#fdebe9` | `#42211f` |
 | `flash` | The light on a spot that just changed, for a moment | `#cdb0f2` | `#5b3d88` |
 
-**Each schedule and each project has a colour of its own**, the same everywhere and in both themes: blue `#3b7dd8`,
-amber `#d98a00`, teal `#17998b`, slate `#8a94a3`, moss `#7a9a2e`. It shows in three ways, always with the name next
-to it:
+**Each schedule has a colour of its own**, the same everywhere and in both themes: blue `#3b7dd8`, amber `#d98a00`,
+teal `#17998b`, slate `#8a94a3`, moss `#7a9a2e`. **A project takes the colour of its folder** (drawn on 31 December,
+not confirmed): FRC blue, FTC amber, FLL moss, Whole team teal. That way there are never more than four, however many
+projects there are. A colour shows in these ways, always with the name next to it:
 
 - a **dot**;
 - a **pale strip behind the title** of the schedule's box (24% of the colour over `card`, 28% in dark);
-- a **small label** with the name, on task cards and in lists (26%, 40% in dark).
+- a **small label** with the name, on task cards and in lists (26%, 40% in dark);
+- a **folder icon**, in Tasks.
 
 It never fills a whole box or colours a person's name.
 
@@ -291,10 +301,17 @@ happened:
 Escape closes a panel or a list and puts you back where you were. The guides used for all this are in
 [design-skills.md](design-skills.md).
 
-**How Tasks looks** (redrawn on 30 December at Luis's request)
+**How Tasks looks** (redrawn on 30 December, and with folders on 31 December, both at Luis's request)
 
-- The projects are the tabs, with a "+" to add one. Under them, one line with everything else: Board or By person,
-  what needs a look ("2 late tasks", "3 to review"), the area, and New task.
+- **A list on the left**: Everything, then the four folders with their projects under them, then New project. Each line
+  says how many open tasks it has. Click a folder for all its tasks, or a project for only that one. The arrow closes
+  a folder. On a narrow window the list goes on top of the board.
+- Staff see a folder with no projects when its program is part of the season, with a button to add the first one.
+  Students only see folders that have projects.
+- New task is at the top right, and starts in the project or folder that is open. So does New project.
+- One line above the board has the rest: Board or By person, what needs a look ("2 late tasks", "3 to review") and the
+  area. They count and filter only what is open on the left.
+- On a phone, "Everyone's" has a row of buttons instead: Everything, FRC, FTC, FLL, Whole team. "Mine" has none.
 - A card says the title, then the project's label and its marks (Urgent, Sent back, Waiting), then who has it, the
   steps done, the comments and the date. A late date is red and says "Late".
 - **Your own tasks have a purple outline and say "You"**, on a white card like the others.
