@@ -91,16 +91,18 @@ are still shifts.
 **On a day with no event** (drawn on 31 December because Luis asked to see it; he is still looking at it), Home keeps
 the same shape, with the same boxes in the same style:
 
-- **The top box is always about the event.** Purple when it is today; white when it is coming, with how many days are
-  left ("in 4 days", "tomorrow").
+- **Announcements come first, in one box** (Luis asked for it on 2 January: on a normal day they did not stand out enough).
+  See "On a day with no event" under Announcements.
+- **Then the next event**, in a white box, with how many days are left ("League Meet is in 4 days", "tomorrow"). For mentors
+  and coaches "Needs you" goes before it.
   - Coaches and mentors also see how many of its schedules are published and whether the day info is filled in.
   - A student sees the next event **they** go to.
-- **Tasks move up for students**, right after the top box (and new announcements, on a phone), because that is what
-  there is to do. Under them: "Get ready for ..." (shirt, time, where to meet, what to bring) and their own shifts at
-  that event, only what is published.
-- "Coming up" leaves out the event that is already in the top box.
+- **Tasks move up for students**, right after the next event, because that is what there is to do. Next to them, or under
+  them on a phone: "Get ready for ..." (shirt, time, where to meet, what to bring) and their own shifts at that event, only
+  what is published.
+- "Coming up" leaves out the event that already has its own box.
 - Live is not in the phone's bar, because there is nothing to run. The student's Schedule shows the next event.
-- With no event left, the top box says so: "No more events this season", or "No events in this season yet".
+- With no event left, that box says so: "No more events this season", or "No events in this season yet".
 
 ## Your account, and light or dark
 
@@ -263,6 +265,20 @@ Deleting a season deletes its folders, projects and tasks.
 - There is no megaphone on the rows: it was the same on all of them and said nothing.
 - **The colour of the band is not final.** It is the text colour of the theme (`ink`) with `card` on top.
 
+**On a day with no event** (Luis asked for it: more than one at a glance, without flooding the page. This is how it is drawn
+since 2 January; not confirmed yet). Everything about announcements is in **one box, first on Home**, the same for students,
+mentors and coaches:
+
+- **The dark part is the next one to read**, one at a time: first the ones with dates, then the newest. "Got it" brings the
+  next one. Nobody chooses what is there, so dark always means "read this".
+- **The others are short lines**, four at most and three on a phone, with "New" or until when. Pressing one opens it right
+  there: who wrote it, "Dismiss", and for mentors and coaches Edit and who has read it.
+- A mentor's or a coach's own ones that need something ("Waiting for a coach", "Not posted") are the first lines.
+- With all of them read, a wide box shows in light the one that ends first. On a phone there is no big part then.
+- The dark part goes beside the lines when the box itself is at least 860 wide, and above them when it is not. Opening a
+  line never makes the dark part taller.
+- On a day with an event nothing of this applies: the band and the list stay as they are above (Luis likes them).
+
 **Dismissing.** One with dates stays until it ends, also when it is read (confirmed). One without dates moves down once it
 is read, and there a student can dismiss it. A dismissed one leaves Home and stays in "See all" (confirmed). If it gets
 dates later, it is back at the top and cannot be dismissed until they end.
@@ -273,6 +289,8 @@ dates later, it is back at the top and cannot be dismissed until they end.
 - The form has a tick for small things: **"Only a typo, don't show it again"**. A coach always has it. A mentor has it for
   up to 3 words; with more, the coach decides when posting the change, and the coach sees that it was marked as a typo.
 - Where a coach looks at a change, the words that changed are marked: the old ones crossed out, the new ones highlighted.
+  Whoever gets it again sees them marked too, counted from the words they had read. If nearly all of it is new, only the new
+  text shows.
 
 **When a coach says no** (chosen in the review)
 
@@ -307,6 +325,10 @@ and "Keep it". It never posts anything.
 - What a coach types on a mentor's announcement and keeps for later is only that coach's. The mentor does not see it until
   it is posted.
 - The number next to Home and the line on the other pages are for mentors and coaches too.
+- On a day with no event, the number next to Home counts everything not read, because all of it can be in the dark part. With
+  an event it counts only what is kept at the top. The line on the other pages is always only for those.
+- A reader sees which words changed, not only the coach.
+- On a wide box a short one to read is in size 28. One with more than 90 letters is in 20.
 
 **Open, for when it is built:** FRC and FTC together are everyone today, so the two choices reach the same people. They are
 kept apart in the data, because that stops being true if there is a third program.
@@ -427,7 +449,7 @@ background needs a contrast of at least 4.5 to 1.
 
 | | Values |
 | --- | --- |
-| Text | 28 page title, 20 the one big thing, 16 box title, 14 normal, 13 second line. 40 only for the match on now and a student's next shift |
+| Text | 28 page title and a short announcement to read on a day with no event, 20 the one big thing, 16 box title, 14 normal, 13 second line. 40 only for the match on now and a student's next shift |
 | Thickness | 400 normal, 500 buttons and what a line is about, 600 titles |
 | Space | 4, 8, 12, 16, 24, 32, 48 |
 | Corners | 8 buttons and fields, 12 boxes and panels, 4 tick boxes and small pictures, round for marks and dots |
@@ -488,6 +510,11 @@ the team's logo recoloured to #6b35aa, which Luis accepted. Use them as they are
 or a count.
 
 ## Order of work, once Luis says go
+
+**Before the first screen: agree how the code is written** (Luis asked for it on 2 January 2027; not started). An
+architecture and one way of writing that both people and AIs can follow: good comments, clear sections, and the same style
+everywhere. It gets a session of its own, once the mockup is settled. The result goes in [architecture.md](architecture.md)
+and [conventions.md](conventions.md).
 
 1. **A mockup made from the app's real screens with made-up data, inside this project** (confirmed), so the
    mockup and the app cannot drift apart. New ideas start there and get real data once they are approved.
