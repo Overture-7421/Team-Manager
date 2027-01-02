@@ -266,8 +266,8 @@ Deleting a season deletes its folders, projects and tasks.
 - **The colour of the band is not final.** It has its own colours (`loud`, see Colours): nearly black in the light theme and a
   raised grey in the dark one. Luis asked that it is not too much contrast, and a white block on a dark screen was.
 
-**On a day with no event** (Luis asked for it: more than one at a glance, without flooding the page. This is how it is drawn
-since 2 January; not confirmed yet). Everything about announcements is in **one box, first on Home**, the same for students,
+**On a day with no event** (Luis asked for it: more than one at a glance, without flooding the page. He saw it
+drawn on 2 January and said it is good for now). Everything about announcements is in **one box, first on Home**, the same for students,
 mentors and coaches:
 
 - **The dark part is the next one to read**, one at a time: first the ones with dates, then the newest. "Got it" brings the
@@ -280,13 +280,13 @@ mentors and coaches:
   line never makes the dark part taller.
 - On a day with an event nothing of this applies: the band and the list stay as they are above (Luis likes them).
 
-**A long announcement** (Luis asked to see one with several paragraphs; this is how it is drawn, not confirmed)
+**A long announcement** (Luis asked to see one with several paragraphs, and said it is good for now)
 
 - **The first paragraph is what people see first**, as the title. Under it come two or three lines of the rest. If the
   first paragraph has more than 140 letters, its first sentence is the title.
 - It counts as long when what comes after the title has more than 160 letters. A shorter one is always shown whole.
 - While it is not read, its button says **"Read more"** first and "Got it" only once all of it is open, so nobody marks as
-  read what they did not see. Once read, it has "Read more" and "Show less".
+  read what they did not see (confirmed). Once read, it has "Read more" and "Show less".
 - In the lines of a day with no event, the line shows the title, and pressing it opens all of it.
 - If words changed in the part that folds, it opens by itself, so the change is never hidden.
 - Where there is little room, only the title shows: the TV, "Needs you", and the line on the other pages. "Read" on that
@@ -343,7 +343,6 @@ and "Keep it". It never posts anything.
   an event it counts only what is kept at the top. The line on the other pages is always only for those.
 - A reader sees which words changed, not only the coach.
 - On a wide box a short one to read is in size 28. One with a title of more than 90 letters is in 20.
-- A long one has to be opened before "Got it" (see "A long announcement").
 
 **Open, for when it is built:** FRC and FTC together are everyone today, so the two choices reach the same people. They are
 kept apart in the data, because that stops being true if there is a third program.
