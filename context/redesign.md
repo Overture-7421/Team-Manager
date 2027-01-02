@@ -3,7 +3,8 @@
 **Status: first approval, 29 December 2026.** Luis approved a clickable mockup of the whole app as a first
 version and is still checking parts of it; another coach is trying it too. Anything here can change, and none
 of it is built. On 30 December he chose the UI library, and then the look: light, with little purple, a light side
-menu, a few set colours for schedules and projects, and small movements. The mockup shows it on every screen.
+menu, a few set colours for schedules and projects, and small movements. The mockup shows it on every screen. On
+31 December the mockup was reviewed, and what he picked from that review is marked **chosen in the review**.
 
 How to use this file:
 
@@ -13,8 +14,10 @@ How to use this file:
 - **When a screen is rebuilt**, move its rules from here into [domain.md](domain.md),
   [permissions.md](permissions.md) and [conventions.md](conventions.md) in the same pull request, and delete
   them here. When nothing is left, delete this file.
-- **Confirmed** means Luis said it directly. Everything else is how the mockup draws it: approved along with
-  the mockup, but not discussed one by one. If one of those gets in the way or seems wrong, ask Luis.
+- **Confirmed** means Luis said it directly. **Chosen in the review** means he picked it from the list of the review, so
+  it is decided too. **Not confirmed** means it still needs his yes. Everything else is how the mockup draws it:
+  approved along with the mockup, but not discussed one by one. If one of those gets in the way or seems wrong, ask
+  Luis.
 - The mockup is a private design canvas. Ask Luis to see it.
 
 ## Why
@@ -65,6 +68,11 @@ are still shifts.
 - **Tasks are always in a box of their own**, easy to see and clearly separate from schedule things
   (confirmed). Any later module with something to do gets its own box the same way.
 - The menu shows how many tasks need you.
+- **Announcements on Home are only the ones that matter now** (chosen in the review): the ones waiting for a coach, the
+  ones kept at the top (now or later) and anything posted in the last 7 days. **"See all"** opens every one of the
+  season, newest first, in a box for each month. Students have "See all" too, with only what was posted for them.
+  - Not confirmed: students have the same 7 days for what they already read, and their "See all" also has the ones they
+    dismissed.
 
 **On a day with no event** (drawn on 31 December because Luis asked to see it; he is still looking at it), Home keeps
 the same shape, with the same boxes in the same style:
@@ -80,6 +88,16 @@ the same shape, with the same boxes in the same style:
 - Live is not in the phone's bar, because there is nothing to run. The student's Schedule shows the next event.
 - With no event left, the top box says so: "No more events this season", or "No events in this season yet".
 
+## Your account, and light or dark
+
+Chosen in the review:
+
+- **Coaches and mentors open their account from their name**: at the bottom of the menu on a computer, and from a round
+  button with their initials at the top right of Home on a phone. Both have the same things: light or dark, Change
+  password and Sign out. The phone's also has the season, because its bar has no room for it.
+- **Everyone chooses Light, Dark, or Same as the device.** Students have the choice in Me. It changes right away.
+  - Not confirmed: each device remembers its own choice, like today. It is not saved with the person.
+
 ## Students
 
 - They see everyone's shifts on published schedules, but only their **own** missed shifts (confirmed).
@@ -91,6 +109,9 @@ the same shape, with the same boxes in the same style:
 - They can change **only their password**, not their name or email (confirmed). Mentors and coaches also only
   change their password from their own menu; names and emails are changed in People.
 - They cannot create tasks **for now** (confirmed).
+
+**On a phone, their Schedule has the same as on a computer** (chosen in the review): a button for each day of the event,
+and every published schedule of that day, also the ones that go by the clock. A day with nothing published says so.
 
 The password needs real sign-in, which is still postponed. The mockup shows email and password, plus a
 one-time code from a coach the first time. That is a drawing, not a design for authentication.
@@ -117,6 +138,9 @@ Works like Monday.com or ClickUp, but around projects.
 
   A student sees a project when their program **and** their area match, or when they were added by name. Mentors and
   coaches see every project.
+- **A project can also be only for mentors and coaches** (confirmed), like the season budget. No student sees it, can be
+  added to it, or can be given a task in it. It is the fourth choice, next to FRC, FTC and Whole team.
+  - A project with a student who still has an open task cannot be changed to this one until someone else has the task.
 - The form says in words who will see it before it is saved ("2 students see it. Regina and Mateo.").
 - **Whoever has a task in a project sees that project.** Choosing someone from outside for a task says so and adds them
   to the project by name (confirmed). If the project changes and leaves out someone who still has an
@@ -186,10 +210,23 @@ This needs real sign-in first: today anyone can pick any name. Do not store real
 it. Deleting a project deletes its tasks. Deleting a person takes them off their open tasks and their projects.
 Deleting a season deletes its folders, projects and tasks.
 
+**No search in Tasks** (decided in the review). The folders and My tasks are enough. Do not add one.
+
 ## Announcements (new)
 
 - Coaches and mentors write them. **A mentor's announcement needs a coach's approval** (confirmed). A coach's
   goes out at once.
+- **A mentor can edit or remove their own, also after it is posted** (confirmed). How much changes decides what happens
+  (confirmed):
+  - **Up to 3 words different goes out at once.** The button says "Save". Every coach sees the old and the new one on
+    Home, and can **put the old one back**.
+  - **More than that, or a different audience, waits for a coach.** The button says "Send to a coach", and everyone keeps
+    seeing the old one until a coach posts the change.
+  - **The words are always counted against what a coach last approved**, not against the last edit. If not, a mentor
+    could change the whole text three words at a time.
+  - Changing only the dates goes out at once, and the coach sees it too (not confirmed).
+  - If the coach says no, or puts the old one back, the mentor sees it on their Home.
+  - The server counts the words and decides, not the screen.
 - They go to everyone, one program, or the people going to an event.
 - **Whoever writes one can keep it at the top of Home between two dates** (confirmed): today, until the event ends, or
   days they choose. **Until the last day ends, students cannot dismiss it.** Practices are not in the app: an
@@ -200,13 +237,12 @@ The rest is how the mockup draws it:
 - **On a student's Home, what to read now is in a box right under the top one**: the ones with dates, each saying until
   when, and any they have not read. At most three, plus every unread one; the others are behind "See more".
 - "Got it" marks one as read. One with dates stays where it is. One without dates moves down to the list of
-  announcements, where it can be dismissed. A dismissed one can be put back.
+  announcements, where it can be dismissed. A dismissed one leaves Home and stays in "See all" (not confirmed).
 - If the first day is later, nobody but mentors and coaches sees it before then. After the last day it moves down to the
   list, where it can be dismissed.
 - A coach can fix the text and the dates before posting a mentor's. If the coach says no, it stays on the mentor's Home
   as "Not posted", so it does not just disappear.
-- A coach can edit or remove any. **A mentor can edit or remove their own, also after it is posted** (confirmed). The
-  change goes out at once, without another approval. If the words change, it is new again for everyone.
+- A coach can edit or remove any. If the words change, it is new again for everyone.
 - Leaving the form offers to keep what was written, for the next time. It never posts it.
 - Students see only what is posted.
 
@@ -216,7 +252,7 @@ To add to `can()` and to the matrix when they are built. The server enforces all
 
 | | Coach | Mentor | Student |
 | --- | :-: | :-: | :-: |
-| See projects and their tasks, comment | yes | yes | only the projects for them |
+| See projects and their tasks, comment | yes | yes | only the projects for them, never one for mentors and coaches only |
 | Create and edit folders and projects; create, edit and delete tasks | yes | yes | no |
 | Delete an empty folder | yes | yes | no |
 | Delete a project | yes | no | no |
@@ -225,13 +261,14 @@ To add to `can()` and to the matrix when they are built. The server enforces all
 | Approve a student's task or send it back | yes, any | yes, unless someone else was asked | no |
 | Approve a mentor's task or send it back | yes | no | no |
 | Write an announcement, with or without dates | yes | yes, waits for a coach | no |
-| Edit an announcement | yes, any | their own, also after it is posted | no |
+| Edit an announcement | yes, any | their own. Once posted, more than 3 words or another audience waits for a coach | no |
+| Approve a mentor's change, or put the old one back | yes | no | no |
 | Remove an announcement | yes, any | their own | no |
 | Approve an announcement | yes | no | no |
 
 **Which projects a student sees is a permission, not a filter on the screen.** The server leaves the rest out of
 everything it sends: projects, tasks, names, comments, files and counts. The same goes for an announcement that is not
-posted yet, starts later, or is for someone else.
+posted yet, starts later, or is for someone else, and for a change that waits for a coach.
 
 ## The UI standard
 
@@ -250,6 +287,15 @@ missing, add it to the shared parts first.
 - Nothing typed is lost: leaving with changes asks whether to save them.
 - Deleting is at the bottom and says what will be lost first.
 
+**When something cannot be done, or was done by accident** (chosen in the review)
+
+- **A button that is not ready says why, next to it, and takes you there.** "Not ready to publish" says "1 empty spot in
+  Scouting", and pressing it goes to that spot. So does each line of "To look at".
+- **A button that changes many things at once does not ask first. The message after it has Undo**, for 9 seconds or until
+  something else changes: "Remove all FRC" in who is going, and "Fill the empty spots".
+  - Not confirmed: the other buttons of the same row ("Add all FRC", everyone, nobody) have it too.
+- Deleting something for good still asks first. Undo is not for that.
+
 **Pieces come from shadcn/ui** (confirmed): buttons, side panels, tables, tabs, calendar, search for people. Use
 the version built on Base UI, which is the one Luis compared with two other libraries. Its code is copied into
 `web/src/components/ui`, so it is ours to change. When a screen is rebuilt it uses these pieces and the old
@@ -262,7 +308,8 @@ starts.
   and at the bottom the season and you. It stays in place while the page scrolls.
 - The page you are on is a white line with a purple icon.
 - One button makes it narrow, with only icons, so a wide schedule gets the space. It starts narrow in windows of
-  1100 or less. On a phone it is a bar at the bottom.
+  1100 or less. When narrow, today's event keeps an icon of its own, with its name when the mouse is on it (chosen in the
+  review). On a phone it is a bar at the bottom.
 
 **Few colours, and each one means one thing** (confirmed). The team has one main colour, purple **#6b35aa**. The
 first version with more colour had too much purple and was tiring to look at, so **purple is only for**: today, what
@@ -292,8 +339,9 @@ grey, and the things you work with are white boxes on top. The brighter #8338ec 
 
 **Each schedule has a colour of its own**, the same everywhere and in both themes: blue `#3b7dd8`, amber `#d98a00`,
 teal `#17998b`, slate `#8a94a3`, moss `#7a9a2e`. **A project takes the colour of the program it is for**, in
-whichever folder it is (drawn on 31 December, not confirmed): FRC blue, FTC amber, whole team teal. That way there are
-never more than three, however many projects there are. A colour shows in these ways, always with the name next to it:
+whichever folder it is (drawn on 31 December, not confirmed): FRC blue, FTC amber, whole team teal, and grey for mentors
+and coaches only. That way there are never more than four, however many projects there are. A colour shows in these
+ways, always with the name next to it:
 
 - a **dot**, also before each project in Tasks (folders are grey, because they mean nothing by themselves);
 - a **pale strip behind the title** of the schedule's box (24% of the colour over `card`, 28% in dark);
