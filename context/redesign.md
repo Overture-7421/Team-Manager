@@ -283,8 +283,10 @@ mentors and coaches:
 **A long announcement** (Luis asked to see one with several paragraphs, and said it is good for now)
 
 - **The first paragraph is what people see first**, as the title. Under it come two or three lines of the rest. If the
-  first paragraph has more than 140 letters, its first sentence is the title.
-- It counts as long when what comes after the title has more than 160 letters. A shorter one is always shown whole.
+  first paragraph has more than 140 letters, its first sentence is the title. A sentence ends where the next one starts
+  with a capital letter or a number, and never after a short form like "p.m." or "Dr.".
+- It folds only when something is really hidden: when more than 240 letters come after the title. Folded, it shows at most
+  those 240, ending in "…". A shorter one is always shown whole.
 - While it is not read, its button says **"Read more"** first and "Got it" only once all of it is open, so nobody marks as
   read what they did not see (confirmed). Once read, it has "Read more" and "Show less".
 - In the lines of a day with no event, the line shows the title, and pressing it opens all of it.
