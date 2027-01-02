@@ -4,7 +4,8 @@
 version and is still checking parts of it; another coach is trying it too. Anything here can change, and none
 of it is built. On 30 December he chose the UI library, and then the look: light, with little purple, a light side
 menu, a few set colours for schedules and projects, and small movements. The mockup shows it on every screen. On
-31 December the mockup was reviewed, and what he picked from that review is marked **chosen in the review**.
+31 December the mockup was reviewed, and what he picked from that review is marked **chosen in the review**. On 2 January
+2027 he picked the second part of it, about announcements, and left FLL out for now.
 
 How to use this file:
 
@@ -19,6 +20,16 @@ How to use this file:
   approved along with the mockup, but not discussed one by one. If one of those gets in the way or seems wrong, ask
   Luis.
 - The mockup is a private design canvas. Ask Luis to see it.
+
+## FLL is left out for now
+
+Decided on 2 January 2027: the redesign shows **FRC and FTC only**, everywhere. FLL is for a lower age, not high school.
+
+- **Not decided: whether FLL comes back.** Ask Luis before building anything that needs it, or that makes it impossible.
+- Nothing changes in the app yet. It still has the three programs, and [domain.md](domain.md) describes it as it is.
+- **Open: what happens to the FLL people, events and dates the app already has.** Do not delete or change them until Luis
+  says so.
+- Screens take the programs from the list in `shared/`, never written by hand, so that adding one back stays small.
 
 ## Why
 
@@ -48,7 +59,7 @@ If the mockup and `domain.md` disagree about a rule not listed below, `domain.md
 | Checks tab with a count | **"To look at"**: each problem as a short sentence above the board. Clicking it goes to the spot |
 | Publish one schedule at a time | One button publishes every schedule of the day that is ready, and says which ones |
 | No student profile | Students have **Me**: their shifts, the events they are going to, their own missed shifts |
-| All, FRC, FTC and FLL buttons on Events | They stay. Tasks has folders instead |
+| All, FRC, FTC and FLL buttons on Events | All, FRC and FTC stay. FLL is left out for now (above). Tasks has folders instead |
 | Nothing | **Tasks** and **Announcements** (below) |
 | Dialogs of several kinds | One form panel that slides in from the right |
 
@@ -61,13 +72,15 @@ are still shifts.
 
 ## Home
 
+- **Everyone**: an announcement to read now goes above everything else (see Announcements).
 - **Coaches and mentors**: today's event with the match on now, "Needs you" (empty spots, who is going not
-  chosen yet, an announcement to approve), the Tasks box, announcements, what is coming up.
+  chosen yet, an announcement to approve), the Tasks box, announcements, what is coming up. On a phone, announcements come
+  right after "Needs you", before Tasks (chosen in the review).
 - **Students**: their next shift first, then today's day info, their shifts today, the Tasks box,
   announcements, what is coming up.
 - **Tasks are always in a box of their own**, easy to see and clearly separate from schedule things
   (confirmed). Any later module with something to do gets its own box the same way.
-- The menu shows how many tasks need you.
+- The menu shows how many tasks need you and, next to Home, how many announcements you have to read now.
 - **Announcements on Home are only the ones that matter now** (chosen in the review): the ones waiting for a coach, the
   ones kept at the top (now or later) and anything posted in the last 7 days. **"See all"** opens every one of the
   season, newest first, in a box for each month. Students have "See all" too, with only what was posted for them.
@@ -128,7 +141,7 @@ Works like Monday.com or ClickUp, but around projects.
 - **Projects are kept in folders, and folders only keep things in order** (confirmed). A folder never decides who sees
   what.
   - A season starts with three: FRC, FTC and Whole team. Mentors and coaches **add their own**, like "Business"
-    (confirmed). There is no FLL folder, because FLL will hardly use tasks, and no "Everything" (both confirmed).
+    (confirmed). There is no "Everything" (confirmed), and no FLL folder.
   - A project is in one folder, whichever suits it, and can be moved. A project for FTC can sit in Business.
   - A folder can be renamed. It can be deleted only when it is empty, so nothing is lost by accident. Two folders of a
     season cannot have the same name.
@@ -228,25 +241,74 @@ Deleting a season deletes its folders, projects and tasks.
   - Changing only the dates goes out at once, and the coach sees it too (confirmed).
   - If the coach says no, or puts the old one back, the mentor sees it on their Home.
   - The server counts the words and decides, not the screen.
-- They go to everyone, one program, or the people going to an event.
+- They go to everyone, one or more programs, or the people going to an event. **Several programs at once** was chosen in
+  the review; areas are not there yet.
 - **Whoever writes one can keep it at the top of Home between two dates** (confirmed): today, until the event ends, or
   days they choose. **Until the last day ends, students cannot dismiss it.** Practices are not in the app: an
   announcement with dates covers them (confirmed).
 
-The rest is how the mockup draws it:
+**How much one stands out** (chosen in the review). There are three strengths, the same for students, mentors and coaches:
 
-- **On a student's Home, what to read now is in a box right under the top one**: the ones with dates, each saying until
-  when, and any they have not read. At most three, plus every unread one; the others are behind "See more".
-- "Got it" marks one as read. One with dates stays where it is. One without dates moves down to the list of
-  announcements, where it can be dismissed. A dismissed one leaves Home and stays in "See all" (confirmed).
-  If it gets dates later, it is back at the top and cannot be dismissed until they end.
-- If the first day is later, nobody but mentors and coaches sees it before then. After the last day it moves down to the
-  list, where it can be dismissed.
-- A coach can fix the text and the dates before posting a mentor's. If the coach says no, it stays on the mentor's Home
-  as "Not posted", so it does not just disappear.
-- A coach can edit or remove any. If the words change, it is new again for everyone.
-- Leaving the form offers to keep what was written, for the next time. It never posts it.
-- Students see only what is posted.
+| | Where | Also |
+| --- | --- | --- |
+| **To read now**: kept at the top, and not read yet | A dark band at the top of Home, above the purple box | A number next to Home, and one line at the top of Schedule, Tasks and Me. "Read" opens it right there |
+| **New**: not read, without dates | In the list under the purple box, in bold, with a dot and "New" in colour | Nothing |
+| **Read** | The ones with dates stay in the list under the purple box, with until when. The others are in the normal list | Nothing |
+
+- Mentors and coaches have no list under the purple box: theirs are all in their Announcements box, marked the same way.
+- **"Got it" marks it as read.** It is on Home, on that line and in "See all". Mentors and coaches press it too.
+- With several to read now, the band shows one at a time, the newest first, with arrows ("3 new announcements, 1 of 3").
+- A student has at most three rows under the purple box, then "See 4 more", so that today and the shifts stay on the first
+  screen of a computer.
+- There is no megaphone on the rows: it was the same on all of them and said nothing.
+- **The colour of the band is not final.** It is the text colour of the theme (`ink`) with `card` on top.
+
+**Dismissing.** One with dates stays until it ends, also when it is read (confirmed). One without dates moves down once it
+is read, and there a student can dismiss it. A dismissed one leaves Home and stays in "See all" (confirmed). If it gets
+dates later, it is back at the top and cannot be dismissed until they end.
+
+**When the words change** (chosen in the review)
+
+- Whoever had read it gets it again, marked **"Changed"**, not "New".
+- The form has a tick for small things: **"Only a typo, don't show it again"**. A coach always has it. A mentor has it for
+  up to 3 words; with more, the coach decides when posting the change, and the coach sees that it was marked as a typo.
+- Where a coach looks at a change, the words that changed are marked: the old ones crossed out, the new ones highlighted.
+
+**When a coach says no** (chosen in the review)
+
+- "Don't post it" asks why. The reason can be left empty. The mentor reads it on their Home, with **"Edit and send
+  again"** next to Remove.
+- Before posting a mentor's, a coach can change the text, the dates and **who it is for**.
+
+**Who has read it** (chosen in the review). Mentors and coaches see "Read by 16 of 22", and pressing it shows the names,
+first the ones who have not. **Coaches see it for every announcement, mentors for their own, and a student only knows
+about themselves.** The server leaves the rest out.
+
+**On the event** (chosen in the review). One for the people going to an event is also on its Overview, in a line on Live,
+and large at the bottom of the TV view.
+
+**Dates.** If the first day is later, only mentors and coaches see it, under "Not up yet" with the day it starts. After
+the last day it moves down to the normal list.
+
+**Leaving the form** asks one question, the same for Cancel, the X and Escape: "Keep this for later?", with "Throw it away"
+and "Keep it". It never posts anything.
+
+**Not confirmed.** The mockup needed an answer for these, so Claude chose one. Ask Luis:
+
+- "The people going" counts the students who are going and **every** mentor and coach, because nobody marks which of them go.
+- "Read by" counts mentors and coaches too, not only students, and leaves out who wrote it.
+- While there is a band, the list under the purple box has one row less: two on a computer, and only one on a phone. So on
+  a phone, one that is read and still has dates can be behind "See 2 more".
+- The TV shows only the newest one, and a long one is smaller, in two lines at most.
+- A mentor's small change is not in the coach's band: it is already in "Needs you".
+- "Don't post it" and "Keep the old one" ask why. "Put the old one back" does not.
+- If a coach puts the old one back, whoever had already read those words does not have to read them again.
+- Only the form for announcements has the "Keep this for later?" question. The others keep their own.
+
+**Open, for when it is built:** FRC and FTC together are everyone today, so the two choices reach the same people. They are
+kept apart in the data, because that stops being true if there is a third program.
+
+**Later:** a notification on the phone when something is posted. It needs an outside service, and the app uses none yet.
 
 ## Who can do what (new actions)
 
@@ -263,14 +325,17 @@ To add to `can()` and to the matrix when they are built. The server enforces all
 | Approve a student's task or send it back | yes, any | yes, unless someone else was asked | no |
 | Approve a mentor's task or send it back | yes | no | no |
 | Write an announcement, with or without dates | yes | yes, waits for a coach | no |
+| Read announcements that are for them, and say "Got it" | yes | yes | yes |
+| See who has read one | yes, any | their own | only whether they did |
 | Edit an announcement | yes, any | their own. Once posted, more than 3 words or another audience waits for a coach | no |
 | Approve a mentor's change, or put the old one back | yes | no | no |
 | Remove an announcement | yes, any | their own | no |
-| Approve an announcement | yes | no | no |
+| Approve an announcement, or say no with a reason; change who a mentor's is for before posting it | yes | no | no |
 
 **Which projects a student sees is a permission, not a filter on the screen.** The server leaves the rest out of
 everything it sends: projects, tasks, names, comments, files and counts. The same goes for an announcement that is not
-posted yet, starts later, or is for someone else, and for a change that waits for a coach.
+posted yet, starts later, or is for someone else, for a change that waits for a coach, for why one was not posted, and for
+who has read one.
 
 ## The UI standard
 
@@ -286,7 +351,7 @@ missing, add it to the shared parts first.
 - Click the thing itself to change it. The word is always "Edit".
 - Every form is the same panel from the right, and it fills the screen on a phone.
 - The main button says what it does ("Create event", "Approve it").
-- Nothing typed is lost: leaving with changes asks whether to save them.
+- Nothing typed is lost: leaving with changes asks whether to save them. An announcement asks it in its own words (above).
 - Deleting is at the bottom and says what will be lost first.
 
 **When something cannot be done, or was done by accident** (chosen in the review)

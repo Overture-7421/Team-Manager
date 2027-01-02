@@ -3,6 +3,9 @@
 Overture runs three programs: **FRC** (team 7421), **FTC** (team 23619) and **FLL**. This app manages the
 people and the work across all three. The inspiration is FRC Gearbox's idea of modules, not its features.
 
+> **Open (2 January 2027):** the redesign leaves FLL out for now, and whether it comes back is not decided. The app still has
+> it, so the rules below apply as they are. See [redesign.md](redesign.md#fll-is-left-out-for-now).
+
 Types live in `shared/src/types.ts` and `shared/src/scheduling.ts`. Validation lives in `shared/src/schemas.ts`.
 
 ## People (core: Roster)
