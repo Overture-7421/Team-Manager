@@ -263,7 +263,8 @@ Deleting a season deletes its folders, projects and tasks.
 - A student has at most three rows under the purple box, then "See 4 more", so that today and the shifts stay on the first
   screen of a computer.
 - There is no megaphone on the rows: it was the same on all of them and said nothing.
-- **The colour of the band is not final.** It is the text colour of the theme (`ink`) with `card` on top.
+- **The colour of the band is not final.** It has its own colours (`loud`, see Colours): nearly black in the light theme and a
+  raised grey in the dark one. Luis asked that it is not too much contrast, and a white block on a dark screen was.
 
 **On a day with no event** (Luis asked for it: more than one at a glance, without flooding the page. This is how it is drawn
 since 2 January; not confirmed yet). Everything about announcements is in **one box, first on Home**, the same for students,
@@ -278,6 +279,19 @@ mentors and coaches:
 - The dark part goes beside the lines when the box itself is at least 860 wide, and above them when it is not. Opening a
   line never makes the dark part taller.
 - On a day with an event nothing of this applies: the band and the list stay as they are above (Luis likes them).
+
+**A long announcement** (Luis asked to see one with several paragraphs; this is how it is drawn, not confirmed)
+
+- **The first paragraph is what people see first**, as the title. Under it come two or three lines of the rest. If the
+  first paragraph has more than 140 letters, its first sentence is the title.
+- It counts as long when what comes after the title has more than 160 letters. A shorter one is always shown whole.
+- While it is not read, its button says **"Read more"** first and "Got it" only once all of it is open, so nobody marks as
+  read what they did not see. Once read, it has "Read more" and "Show less".
+- In the lines of a day with no event, the line shows the title, and pressing it opens all of it.
+- If words changed in the part that folds, it opens by itself, so the change is never hidden.
+- Where there is little room, only the title shows: the TV, "Needs you", and the line on the other pages. "Read" on that
+  line opens all of it.
+- There is no separate field for a title. The form says how people will see it once the text is long.
 
 **Dismissing.** One with dates stays until it ends, also when it is read (confirmed). One without dates moves down once it
 is read, and there a student can dismiss it. A dismissed one leaves Home and stays in "See all" (confirmed). If it gets
@@ -328,7 +342,8 @@ and "Keep it". It never posts anything.
 - On a day with no event, the number next to Home counts everything not read, because all of it can be in the dark part. With
   an event it counts only what is kept at the top. The line on the other pages is always only for those.
 - A reader sees which words changed, not only the coach.
-- On a wide box a short one to read is in size 28. One with more than 90 letters is in 20.
+- On a wide box a short one to read is in size 28. One with a title of more than 90 letters is in 20.
+- A long one has to be opened before "Got it" (see "A long announcement").
 
 **Open, for when it is built:** FRC and FTC together are everyone today, so the two choices reach the same people. They are
 kept apart in the data, because that stops being true if there is a third program.
@@ -429,6 +444,12 @@ grey, and the things you work with are white boxes on top. The brighter #8338ec 
 | `bad` | Red text: wrong, late, urgent | `#b42318` | `#ff9d92` |
 | `bad-soft` | Behind red text | `#fdebe9` | `#42211f` |
 | `flash` | The light on a spot that just changed, for a moment | `#cdb0f2` | `#5b3d88` |
+| `loud` | An announcement to read now | `#17171c` | `#41414c` |
+| `loud-ink` | Text on it, and behind its "Got it" button | `#ffffff` | `#ffffff` |
+| `loud-quiet` | Second line of text on it | `#c4c4c9` | `#cfd0d7` |
+| `loud-line` | Its edge | `#17171c` | `#5c5c68` |
+| `loud-new` | "New" and "Changed" on it | `#c9abf0` | `#d6bff5` |
+| `loud-go` | The words of its "Got it" button | `#17171c` | `#17171c` |
 
 **Each schedule has a colour of its own**, the same everywhere and in both themes: blue `#3b7dd8`, amber `#d98a00`,
 teal `#17998b`, slate `#8a94a3`, moss `#7a9a2e`. **A project takes the colour of the program it is for**, in
