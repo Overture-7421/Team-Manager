@@ -74,13 +74,15 @@ are still shifts.
 
 - **Everyone**: an announcement to read now goes above everything else (see Announcements).
 - **Coaches and mentors**: today's event with the match on now, "Needs you" (empty spots, who is going not
-  chosen yet, an announcement to approve), the Tasks box, announcements, what is coming up. On a phone, announcements come
-  right after "Needs you", before Tasks (chosen in the review).
+  chosen yet, an announcement to approve, one of theirs that was not posted), the Tasks box, announcements, what is
+  coming up. On a phone, announcements come right after "Needs you", before Tasks (chosen in the review).
 - **Students**: their next shift first, then today's day info, their shifts today, the Tasks box,
-  announcements, what is coming up.
+  announcements, what is coming up. The order is the same on a phone: shifts before tasks
+  (chosen in the review).
 - **Tasks are always in a box of their own**, easy to see and clearly separate from schedule things
   (confirmed). Any later module with something to do gets its own box the same way.
-- The menu shows how many tasks need you and, next to Home, how many announcements you have to read now.
+- The menu shows how many tasks need you and, next to Home, how many announcements you have to read now. A screen reader
+  says what each number is ("1 new announcement", "2 tasks need you"), on a phone too.
 - **Announcements on Home are only the ones that matter now** (chosen in the review): the ones waiting for a coach, the
   ones kept at the top (now or later) and anything posted in the last 7 days. **"See all"** opens every one of the
   season, newest first, in a box for each month. Students have "See all" too, with only what was posted for them.
@@ -241,7 +243,7 @@ Deleting a season deletes its folders, projects and tasks.
   - **The words are always counted against what a coach last approved**, not against the last edit. If not, a mentor
     could change the whole text three words at a time.
   - Changing only the dates goes out at once, and the coach sees it too (confirmed).
-  - If the coach says no, or puts the old one back, the mentor sees it on their Home.
+  - If the coach says no, or puts the old one back, the mentor sees it on their Home, with the reason.
   - The server counts the words and decides, not the screen.
 - They go to everyone, one or more programs, or the people going to an event. **Several programs at once** was chosen in
   the review; areas are not there yet.
@@ -253,15 +255,21 @@ Deleting a season deletes its folders, projects and tasks.
 
 | | Where | Also |
 | --- | --- | --- |
-| **To read now**: kept at the top, and not read yet | A dark band at the top of Home, above the purple box | A number next to Home, and one line at the top of Schedule, Tasks and Me. "Read" opens it right there |
+| **To read now**: kept at the top, and not read yet | A dark band at the top of Home, above the purple box | A number next to Home, and one line at the top of every other page. "Read" opens it right there |
 | **New**: not read, without dates | In the list under the purple box, in bold, with a dot and "New" in colour | Nothing |
 | **Read** | The ones with dates stay in the list under the purple box, with until when. The others are in the normal list | Nothing |
 
+- **That line is on every page except Home, for every role** (chosen in the review), also on People, Events, an event's pages
+  and Live. Not on "See all", which already lists them with "Got it", and not on the TV view or a printed page.
 - Mentors and coaches have no list under the purple box: theirs are all in their Announcements box, marked the same way.
-- **"Got it" marks it as read.** It is on Home, on that line and in "See all". Mentors and coaches press it too.
+- **"Got it" marks it as read.** It is on Home, on that line, in "See all", on the event and on Live. Mentors and coaches
+  press it too.
 - With several to read now, the band shows one at a time, the newest first, with arrows ("3 new announcements, 1 of 3").
 - A student has at most three rows under the purple box, then "See 4 more", so that today and the shifts stay on the first
-  screen of a computer.
+  screen of a computer. "Show less" folds them again.
+- **No empty box** (chosen in the review). When a student has no other announcements this week, there is no "Other
+  announcements" box: "See all announcements" is at the foot of the list under the purple box, or on its own when there is no
+  list either.
 - There is no megaphone on the rows: it was the same on all of them and said nothing.
 - **The colour of the band is not final.** It has its own colours (`loud`, see Colours): nearly black in the light theme and a
   raised grey in the dark one. Luis asked that it is not too much contrast, and a white block on a dark screen was.
@@ -314,14 +322,25 @@ dates later, it is back at the top and cannot be dismissed until they end.
 - Whoever had read it gets it again, marked **"Changed"**, not "New".
 - The form has a tick for small things: **"Only a typo, don't show it again"**. A coach always has it. A mentor has it for
   up to 3 words; with more, the coach decides when posting the change, and the coach sees that it was marked as a typo.
+- **A typo that changes a time, a date or a number asks first** (Luis's rule, 2 January). The tick is never blocked. With it
+  on, saving asks: "You changed 6:00 PM to 9:00 PM. Only a typo? People who read it won't be told." The answers are **"Tell
+  them it changed"** (the main button) and **"Yes, only a typo"**. It is the same for mentors and coaches, and for a coach who
+  posts a mentor's change ("This changes 6:00 PM to 9:00 PM").
+- **Afterwards a coach can still tell everyone** (Luis's rule, 2 January). Where a coach looks at a change marked as a typo,
+  next to "Put the old one back" and "It's fine" there is **"Tell everyone it changed"**. Whoever had read the old words sees it
+  again as "Changed", against the words they had read, even after several typos in a row. So the server keeps which words each
+  person read, also when a typo is fixed.
 - Where a coach looks at a change, the words that changed are marked: the old ones crossed out, the new ones highlighted.
   Whoever gets it again sees them marked too, counted from the words they had read. If nearly all of it is new, only the new
   text shows.
 
 **When a coach says no** (chosen in the review)
 
-- "Don't post it" asks why. The reason can be left empty. The mentor reads it on their Home, with **"Edit and send
-  again"** next to Remove.
+- "Don't post it", "Keep the old one" and **"Put the old one back"** all ask why. The reason can be left empty. The mentor
+  reads it on their Home.
+- One that was not posted has **"Edit and send again"** next to Remove. **It is also in the mentor's "Needs you"**: "Laura
+  Méndez didn't post your announcement". "Open" shows the reason, the form and Remove. It leaves "Needs you" when they send
+  it again or remove it.
 - Before posting a mentor's, a coach can change the text, the dates and **who it is for**.
 
 **Who has read it** (chosen in the review). Mentors and coaches see "Read by 16 of 22", and pressing it shows the names,
@@ -329,7 +348,8 @@ first the ones who have not. **Coaches see it for every announcement, mentors fo
 about themselves.** The server leaves the rest out.
 
 **On the event** (chosen in the review). One for the people going to an event is also on its Overview, in a line on Live,
-and large at the bottom of the TV view.
+and large at the bottom of the TV view. On the Overview and on Live it says "New" or "Changed" and has "Got it", as
+everywhere else.
 
 **Dates.** If the first day is later, only mentors and coaches see it, under "Not up yet" with the day it starts. After
 the last day it moves down to the normal list.
@@ -337,7 +357,7 @@ the last day it moves down to the normal list.
 **Leaving the form** asks one question, the same for Cancel, the X and Escape: "Keep this for later?", with "Throw it away"
 and "Keep it". It never posts anything.
 
-**Not confirmed.** The mockup needed an answer for these, so Claude chose one. Ask Luis:
+**Small rules** (Claude chose them for the mockup; Luis said yes in the review on 2 January)
 
 - "The people going" counts the students who are going and **every** mentor and coach, because nobody marks which of them go.
 - "Read by" counts mentors and coaches too, not only students, and leaves out who wrote it.
@@ -345,18 +365,24 @@ and "Keep it". It never posts anything.
   a phone, one that is read and still has dates can be behind "See 2 more".
 - The TV shows only the newest one, and a long one is smaller, in two lines at most.
 - A mentor's small change is not in the coach's band: it is already in "Needs you".
-- "Don't post it" and "Keep the old one" ask why. "Put the old one back" does not.
-- If a coach puts the old one back, whoever had already read those words does not have to read them again.
 - Only the form for announcements has the "Keep this for later?" question. The others keep their own.
 - What a coach types on a mentor's announcement and keeps for later is only that coach's. The mentor does not see it until
   it is posted.
 - The number next to Home and the line on the other pages are for mentors and coaches too.
 - On a day with no event, the number next to Home counts everything not read, because all of it can be in the dark part. With
   an event it counts only what is kept at the top. The line on the other pages is always only for those.
-- A reader sees which words changed, not only the coach.
-- With "Only a typo", a mentor can change "6:00 PM" to "9:00 PM" and nobody is told. Claude suggests that a change to a number, a
-  time or a date always shows as "Changed". The mockup does not do that yet.
 - On a wide box a short one to read is in size 28. One with a title of more than 90 letters is in 20.
+
+**Not confirmed.** The mockup needed an answer for these, so Claude chose one. Ask Luis:
+
+- If a coach puts the old one back, whoever had already read those words does not have to read them again.
+- What counts as a time, a date or a number: also days and months by name, "today", "tonight", "tomorrow", "morning",
+  "afternoon", "evening", "noon" and "midnight", and the numbers from two to twelve in words. Written in another way it is the
+  same one ("6 pm" and "6:00 PM"), and moving it to another place in the text is not a change. The letter of a door or a room
+  is not one, so "door C" to "door D" does not ask.
+- On Live, the ones to read now are only in the line at the top, not twice. After "Got it" they go back to their place there.
+- When a mentor's **change** is not posted, it is only in their Announcements box, not in "Needs you": the announcement is
+  still up and nothing is missing.
 
 **Open, for when it is built:** FRC and FTC together are everyone today, so the two choices reach the same people. They are
 kept apart in the data, because that stops being true if there is a third program.
@@ -381,7 +407,7 @@ To add to `can()` and to the matrix when they are built. The server enforces all
 | Read announcements that are for them, and say "Got it" | yes | yes | yes |
 | See who has read one | yes, any | their own | only whether they did |
 | Edit an announcement | yes, any | their own. Once posted, more than 3 words or another audience waits for a coach | no |
-| Approve a mentor's change, or put the old one back | yes | no | no |
+| Approve a mentor's change, put the old one back, or tell everyone that a typo was a real change | yes | no | no |
 | Remove an announcement | yes, any | their own | no |
 | Approve an announcement, or say no with a reason; change who a mentor's is for before posting it | yes | no | no |
 
