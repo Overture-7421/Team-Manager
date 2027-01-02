@@ -71,8 +71,9 @@ are still shifts.
 - **Announcements on Home are only the ones that matter now** (chosen in the review): the ones waiting for a coach, the
   ones kept at the top (now or later) and anything posted in the last 7 days. **"See all"** opens every one of the
   season, newest first, in a box for each month. Students have "See all" too, with only what was posted for them.
-  - Not confirmed: students have the same 7 days for what they already read, and their "See all" also has the ones they
-    dismissed.
+  - Students have the same 7 days for what they already read (confirmed). What they have not read stays until they read
+    it, and one with dates stays until it ends.
+  - Their "See all" also has the ones they dismissed (confirmed). There is no "put back".
 
 **On a day with no event** (drawn on 31 December because Luis asked to see it; he is still looking at it), Home keeps
 the same shape, with the same boxes in the same style:
@@ -96,7 +97,7 @@ Chosen in the review:
   button with their initials at the top right of Home on a phone. Both have the same things: light or dark, Change
   password and Sign out. The phone's also has the season, because its bar has no room for it.
 - **Everyone chooses Light, Dark, or Same as the device.** Students have the choice in Me. It changes right away.
-  - Not confirmed: each device remembers its own choice, like today. It is not saved with the person.
+  - Each device remembers its own choice, like today (confirmed). It is not saved with the person.
 
 ## Students
 
@@ -224,7 +225,7 @@ Deleting a season deletes its folders, projects and tasks.
     seeing the old one until a coach posts the change.
   - **The words are always counted against what a coach last approved**, not against the last edit. If not, a mentor
     could change the whole text three words at a time.
-  - Changing only the dates goes out at once, and the coach sees it too (not confirmed).
+  - Changing only the dates goes out at once, and the coach sees it too (confirmed).
   - If the coach says no, or puts the old one back, the mentor sees it on their Home.
   - The server counts the words and decides, not the screen.
 - They go to everyone, one program, or the people going to an event.
@@ -237,7 +238,8 @@ The rest is how the mockup draws it:
 - **On a student's Home, what to read now is in a box right under the top one**: the ones with dates, each saying until
   when, and any they have not read. At most three, plus every unread one; the others are behind "See more".
 - "Got it" marks one as read. One with dates stays where it is. One without dates moves down to the list of
-  announcements, where it can be dismissed. A dismissed one leaves Home and stays in "See all" (not confirmed).
+  announcements, where it can be dismissed. A dismissed one leaves Home and stays in "See all" (confirmed).
+  If it gets dates later, it is back at the top and cannot be dismissed until they end.
 - If the first day is later, nobody but mentors and coaches sees it before then. After the last day it moves down to the
   list, where it can be dismissed.
 - A coach can fix the text and the dates before posting a mentor's. If the coach says no, it stays on the mentor's Home
@@ -290,10 +292,11 @@ missing, add it to the shared parts first.
 **When something cannot be done, or was done by accident** (chosen in the review)
 
 - **A button that is not ready says why, next to it, and takes you there.** "Not ready to publish" says "1 empty spot in
-  Scouting", and pressing it goes to that spot. So does each line of "To look at".
+  Scouting", and pressing it goes to that spot. So does each line of "To look at". When more is missing it says of what:
+  "and 1 more schedule".
 - **A button that changes many things at once does not ask first. The message after it has Undo**, for 9 seconds or until
   something else changes: "Remove all FRC" in who is going, and "Fill the empty spots".
-  - Not confirmed: the other buttons of the same row ("Add all FRC", everyone, nobody) have it too.
+  - The other buttons of the same row ("Add all FRC", everyone, nobody) have it too. Luis left this one to us.
 - Deleting something for good still asks first. Undo is not for that.
 
 **Pieces come from shadcn/ui** (confirmed): buttons, side panels, tables, tabs, calendar, search for people. Use
