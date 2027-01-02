@@ -280,16 +280,26 @@ mentors and coaches:
   line never makes the dark part taller.
 - On a day with an event nothing of this applies: the band and the list stay as they are above (Luis likes them).
 
-**A long announcement** (Luis asked to see one with several paragraphs, and said it is good for now)
+**A long announcement** (Luis asked to see one with several paragraphs and said it is good for now, then chose the
+improvements from the review on 2 January)
 
 - **The first paragraph is what people see first**, as the title. Under it come two or three lines of the rest. If the
   first paragraph has more than 140 letters, its first sentence is the title. A sentence ends where the next one starts
   with a capital letter or a number, and never after a short form like "p.m." or "Dr.".
-- It folds only when something is really hidden: when more than 240 letters come after the title. Folded, it shows at most
-  those 240, ending in "…". A shorter one is always shown whole.
+- When that first sentence is also too long, there is no title: all of it is normal text, and it folds like any other. Where
+  only a title fits, its first words go there, ending in "…".
+- It folds only when a real amount is hidden: when 320 letters or more come after the title. Folded, it shows at most 240,
+  ending in "…". A shorter one is always shown whole.
 - While it is not read, its button says **"Read more"** first and "Got it" only once all of it is open, so nobody marks as
   read what they did not see (confirmed). Once read, it has "Read more" and "Show less".
-- In the lines of a day with no event, the line shows the title, and pressing it opens all of it.
+- Once open, a quiet **"Show less"** next to "Got it" folds it again without marking it as read. The announcement stays in
+  view, also when the person had scrolled down to its end.
+- **The whole text is read in size 16**, with room between the lines and at most about 70 letters in each.
+- In the lines of a day with no event, the line shows the title. Pressing it opens all of it: right there when the box is
+  narrow, and **under the whole box, in two columns, when it is wide**, so no empty space is left under the dark part. One
+  with more than 1400 letters is in one column, so nobody scrolls up and down between two.
+- **On a phone, folded, it is short**: two lines of the text, who wrote it and when without the audience, and Edit only once
+  it is open. Under it there are two lines and not three. That way "Needs you" starts on the first screen.
 - If words changed in the part that folds, it opens by itself, so the change is never hidden.
 - Where there is little room, only the title shows: the TV, "Needs you", and the line on the other pages. "Read" on that
   line opens all of it.
@@ -473,7 +483,7 @@ background needs a contrast of at least 4.5 to 1.
 
 | | Values |
 | --- | --- |
-| Text | 28 page title and a short announcement to read on a day with no event, 20 the one big thing, 16 box title, 14 normal, 13 second line. 40 only for the match on now and a student's next shift |
+| Text | 28 page title and a short announcement to read on a day with no event, 20 the one big thing, 16 box title and the whole text of a long announcement, 14 normal, 13 second line. 40 only for the match on now and a student's next shift |
 | Thickness | 400 normal, 500 buttons and what a line is about, 600 titles |
 | Space | 4, 8, 12, 16, 24, 32, 48 |
 | Corners | 8 buttons and fields, 12 boxes and panels, 4 tick boxes and small pictures, round for marks and dots |
