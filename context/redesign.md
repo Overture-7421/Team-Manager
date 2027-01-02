@@ -342,6 +342,8 @@ and "Keep it". It never posts anything.
 - On a day with no event, the number next to Home counts everything not read, because all of it can be in the dark part. With
   an event it counts only what is kept at the top. The line on the other pages is always only for those.
 - A reader sees which words changed, not only the coach.
+- With "Only a typo", a mentor can change "6:00 PM" to "9:00 PM" and nobody is told. Claude suggests that a change to a number, a
+  time or a date always shows as "Changed". The mockup does not do that yet.
 - On a wide box a short one to read is in size 28. One with a title of more than 90 letters is in 20.
 
 **Open, for when it is built:** FRC and FTC together are everyone today, so the two choices reach the same people. They are
