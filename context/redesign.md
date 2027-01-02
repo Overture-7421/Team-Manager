@@ -304,6 +304,9 @@ and "Keep it". It never posts anything.
 - "Don't post it" and "Keep the old one" ask why. "Put the old one back" does not.
 - If a coach puts the old one back, whoever had already read those words does not have to read them again.
 - Only the form for announcements has the "Keep this for later?" question. The others keep their own.
+- What a coach types on a mentor's announcement and keeps for later is only that coach's. The mentor does not see it until
+  it is posted.
+- The number next to Home and the line on the other pages are for mentors and coaches too.
 
 **Open, for when it is built:** FRC and FTC together are everyone today, so the two choices reach the same people. They are
 kept apart in the data, because that stops being true if there is a third program.
