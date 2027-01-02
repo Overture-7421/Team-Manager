@@ -3,6 +3,9 @@
 Overture runs three programs: **FRC** (team 7421), **FTC** (team 23619) and **FLL**. This app manages the
 people and the work across all three. The inspiration is FRC Gearbox's idea of modules, not its features.
 
+> **Open (2 January 2027):** the redesign leaves FLL out for now, and whether it comes back is not decided. The app still has
+> it, so the rules below apply as they are. See [redesign.md](redesign.md#fll-is-left-out-for-now).
+
 Types live in `shared/src/types.ts` and `shared/src/scheduling.ts`. Validation lives in `shared/src/schemas.ts`.
 
 ## People (core: Roster)
@@ -281,4 +284,5 @@ Students never lose a published schedule because someone edited it.
   connection returns. Today "offline" means only that the app needs nothing but its own server. Do not add
   features that need the internet to work.
 - **More on Game Day**: it is meant to grow into the place for everything a student needs about an event.
-  Add to it rather than creating a separate student page.
+  Add to it rather than creating a separate student page. (In the redesign, Home and the event's Overview
+  replace Game Day: see [redesign.md](redesign.md). Until then this stands.)

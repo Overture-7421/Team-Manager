@@ -172,3 +172,29 @@ Authentication is deliberately not built yet. For now:
 This is **not secure** and must not be exposed to the internet as is. To add real auth, replace `actorFrom()`
 with a verified session lookup and replace the sign-in page. Nothing else should need to change, because
 every route already goes through `requireActor`.
+
+## Hosting and student data (planned, not started)
+
+Decided by Luis on 29 December 2026:
+
+- **Student information is private and must be kept secure**, wherever the app runs. That includes the server,
+  the database and its backups.
+- The app will probably be hosted on a DigitalOcean server. Nothing is set up yet.
+
+What that means today:
+
+- This repository is public. **Never put a real person's information in it**: not in seed or demo data, tests,
+  the guide, screenshots, or the text of a pull request. Use made-up people, as the existing data does.
+- Do not put the app on the internet yet. The sign-in is a placeholder, and the list of names loads without
+  signing in (see "Identity" above).
+
+To design with Luis before the first deployment:
+
+- Real sign-in, and an encrypted connection (HTTPS).
+- A database that cannot be reached from outside the server, and backups that are encrypted, with a decision
+  on who can open them.
+- What is kept about a student, for how long, and what happens when they leave the team.
+- Uploaded photos and files. What to do is decided, see "Photos and files" in [redesign.md](redesign.md): our own
+  server, only signed-in people can open them, and they are in the backups.
+- **Venues with no internet.** The app must keep working there, and a hosted server cannot be reached without a
+  connection, so this has to be solved together with hosting.

@@ -40,6 +40,8 @@ What keeps a design change from making a mess:
   Update the guide and its screenshots (`npm run guide`) when screens look or work differently.
 - **Keep a design change separate from a feature.** A pull request that restyles the app and also adds a
   feature is hard to review and collides with everything. Do one, then the other.
+- **Use the same design guides.** [design-skills.md](design-skills.md) lists the skills we chose for Claude and how
+  to install them. They are optional, and what `context/` says wins over them.
 - **Say before starting a big redesign** (navigation, the app shell, the schedule sheet), because it
   touches files other people are probably working in.
 - **Design changes how things look and are arranged, never who may see or do them.** These stay true
